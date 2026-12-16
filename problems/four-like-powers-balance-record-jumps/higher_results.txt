@@ -1,0 +1,10 @@
+p=4 height=310 at 1059^4+1
+p=4 verified record heights 0 through 546
+p=5 height=209 at 864^5+1
+p=5 height=244 at 1008^5+1
+p=5 height=488 at 2016^5+1
+p=5 height=523 at 2160^5+1
+p=5 verified record heights 0 through 546
+p=6 verified record heights 0 through 546
+p=7 verified record heights 0 through 546
+p=8 verified record heights 0 through 546

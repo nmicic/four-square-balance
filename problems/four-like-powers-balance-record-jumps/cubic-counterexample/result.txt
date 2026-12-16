@@ -1,0 +1,8 @@
+428263451158 has gap 2788 and 428664875278 has gap 2790.
+d=7535 covered all 6823403 distinct offsets.
+d=7536 covered all 16941522 distinct offsets.
+d=7537 covered all 11573103 distinct offsets.
+d=7538 covered all 9845277 distinct offsets.
+d=7539 covered all 17680067 distinct offsets.
+d=7540 covered all 401186 distinct offsets.
+Verified consecutive record heights 2788 and 2790.

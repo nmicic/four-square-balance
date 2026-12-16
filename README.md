@@ -115,6 +115,8 @@ positive integers are considered.
 
 [Explore all six sequences in the family viewer](https://nmicic.github.io/four-square-balance/viz/power-balance/balance.html).
 
+[Open question: do successive balance-gap records for four p-th powers always increase by one for p >= 4?](problems/four-like-powers-balance-record-jumps/README.md)
+
 ## Extra Observations
 
 [extra-observations/EXTRA_OBSERVATIONS.md](extra-observations/EXTRA_OBSERVATIONS.md)
