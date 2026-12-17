@@ -47,9 +47,14 @@ The observed structure is:
     1, 11, 53,
     96*4^m, 224*4^m, 2816*4^m     (m >= 0),
 
-merged in increasing order. This reproduces all 37 verified record locations below
-10^9. Beyond that bound it is a conjectural continuation, not a proved
-completeness statement.
+merged in increasing order. The repository's scan verifies that these are all
+37 record locations below 10^9. The three chains give the proposed
+continuation beyond the scan bound.
+
+Left to Solve credits an independent Lean proof of the formal three-chain
+statement to @NOELOO6. As of 17 December 2026 its reviewers are checking the
+correspondence with the OEIS statement and the novelty of the result.
+[Left to Solve result](https://lefttosolve.com/p/oeis-a396760) · [Proof submission](https://github.com/lefttosolve2/open-math-agents/pull/68804)
 
 ## Programs
 
@@ -134,6 +139,12 @@ bounded checks are reproduced by a standard-library Python script:
 `archive/` holds the p = 3..7 data and programs, and other exploratory
 companion sequences and code. The family table above links to each
 higher-power member. Only the p = 2 sequence is in the OEIS.
+
+## Citation
+
+Mićić, Nenad (2026). *Four-square balance records and an open question on record jumps for four like powers (four-square-balance)*. Version 1.0.0. <https://github.com/nmicic/four-square-balance>
+
+The same release contains the December 17 problem note. To cite that question specifically, identify the note by its title, *Record heights for sums of four like powers*, and cite this software version. [Problem note](problems/four-like-powers-balance-record-jumps/README.md) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
 ## License
 

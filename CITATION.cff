@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "Please include https://github.com/nmicic/four-square-balance when citing this software, its record tables, or the open problem in this release."
+type: software
+title: "Four-square balance records and an open question on record jumps for four like powers (four-square-balance)"
+repository-code: "https://github.com/nmicic/four-square-balance"
+url: "https://github.com/nmicic/four-square-balance/tree/v1.0.0"
+authors:
+  - family-names: "Mićić"
+    given-names: "Nenad"
+    orcid: "https://orcid.org/0009-0005-6816-8621"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: Apache-2.0
+abstract: >-
+  This software computes OEIS A396760, the positive integers at which the
+  four-square balance gap reaches a new record. Among all representations
+  of n as a sum of four nonnegative squares, A122921(n) is the smallest
+  possible largest root. The gap is A122921(n) minus the ceiling of the square
+  root of n/4. The archived scan gives all 37 record locations below 10^9
+  and a decomposition for each. The release includes C, Python, and PARI/GP
+  programs and an interactive visualization. A separate problem note asks
+  whether, for every integer exponent p ≥ 4, successive strict record heights
+  for sums of four nonnegative p-th powers always increase by one. It includes
+  a Lean statement of the open question, reproducible finite checks, and a
+  counterexample to the earlier formulation that included cubes.
+keywords:
+  - computational number theory
+  - integer sequences
+  - OEIS A396760
+  - OEIS A122921
+  - sums of four squares
+  - sums of like powers
+  - Diophantine equations
+  - balance gap
+  - record values
+references:
+  - type: data
+    title: "Sequence A396760 in the On-Line Encyclopedia of Integer Sequences"
+    url: "https://oeis.org/A396760"
+    authors:
+      - family-names: "Mićić"
+        given-names: "Nenad"
+        orcid: "https://orcid.org/0009-0005-6816-8621"
+  - type: data
+    title: "Sequence A122921 in the On-Line Encyclopedia of Integer Sequences"
+    url: "https://oeis.org/A122921"
+    authors:
+      - family-names: "Adams-Watters"
+        given-names: "Franklin T."
