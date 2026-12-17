@@ -3,7 +3,7 @@
 This repository documents the **gap-record locations** for the
 canonical four-square balance gap, published as OEIS [A396760](https://oeis.org/A396760).
 
-[Open the interactive visualization](https://nmicic.github.io/four-square-balance/viz/index.html).
+[Open the interactive visualization](https://nmicic.github.io/four-square-balance/viz/index.html) · [Cite this release](#citation)
 
 For each positive integer n, write
 
@@ -142,7 +142,7 @@ higher-power member. Only the p = 2 sequence is in the OEIS.
 
 ## Citation
 
-Mićić, Nenad (2026). *Four-square balance records and an open question on record jumps for four like powers (four-square-balance)*. Version 1.0.0. <https://github.com/nmicic/four-square-balance>
+Mićić, Nenad (2026). *Four-square balance records and an open question on record jumps for four like powers (four-square-balance)*. Version 1.0.0. <https://github.com/nmicic/four-square-balance> · [DOI](https://doi.org/10.5281/zenodo.25310434) · [All versions](https://doi.org/10.5281/zenodo.25310433)
 
 The same release contains the December 17 problem note. To cite that question specifically, identify the note by its title, *Record heights for sums of four like powers*, and cite this software version. [Problem note](problems/four-like-powers-balance-record-jumps/README.md) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
