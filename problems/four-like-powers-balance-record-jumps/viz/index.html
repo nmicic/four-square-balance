@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Four like powers · Record jumps</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="records.js"></script>
+  <script defer src="shapes.js"></script>
+  <script defer src="projections.js"></script>
+  <script defer src="steps.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><svg width="32" height="30" viewBox="0 0 35 32" aria-hidden="true">
+        <path d="M1 27H9V20H17V13H25V5H33" stroke="currentColor" fill="none" stroke-width="3"/>
+        <path d="M1 18H9M9 11H17M17 4H21" stroke="#f8b86b" stroke-width="3"/>
+      </svg>Four like powers</div>
+      <nav aria-label="Research views">
+        <button data-view="records"><span data-icon="ChartNoAxesCombined"></span>Record jumps</button>
+        <button data-view="bands"><span data-icon="Layers"></span>Blocked powers</button>
+        <button data-view="shapes"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 9-15 9 15-9 5zM12 2v20M3 17l9-4 9 4"/></svg>Root shapes</button>
+        <button data-view="evidence"><span data-icon="BookOpen"></span>Evidence</button>
+      </nav>
+      <button class="guide" data-open="guide"><span aria-hidden="true">?</span> How it works</button>
+      <a class="source" href="https://github.com/nmicic/four-square-balance/tree/v1.0.0/problems/four-like-powers-balance-record-jumps" target="_blank" rel="noopener" aria-label="Research note, opens in a new tab">Research note <span data-icon="ArrowUpRight"></span></a>
+    </div>
+  </header>
+  <main class="wrap" id="main"></main>
+  <div role="status" id="announce" class="sr"></div>
+  <dialog id="work" aria-labelledby="workTitle">
+    <div class="dialogHead">
+      <button id="back" class="link" hidden><span data-icon="ChevronLeft"></span>Back</button>
+      <h2 id="workTitle"></h2><button id="close" aria-label="Close calculations" autofocus>×</button>
+    </div>
+    <div id="workBody" tabindex="0"></div>
+  </dialog>
+  <noscript>JavaScript is required for these integer calculations.</noscript>
+  <footer class="wrap"><span>Nenad Mićić · Four like powers</span><span><a href="https://github.com/nmicic/four-square-balance/tree/v1.0.0/problems/four-like-powers-balance-record-jumps" target="_blank" rel="noopener">Research note v1.0.0</a> · <a href="https://doi.org/10.5281/zenodo.25310434" target="_blank" rel="noopener">Zenodo archive ↗</a></span></footer>
+</body>
+</html>

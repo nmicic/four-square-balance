@@ -5,6 +5,8 @@ Nenad Micic · Original question 7 December 2026 · Revised question 16 December
 **Open question.** For every integer $p\ge 4$, do successive strict records
 of the balance gap for four nonnegative $p$-th powers always increase by one?
 
+**[Explore the interactive visualization](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html)** — worked examples of record jumps, delayed records and blocked fourth powers.
+
 The original question allowed $p=3$. The [cubic counterexample](cubic-counterexample/README.md)
 disproves that version. Here are two jumps; neither example requires a
 claim about the earliest jump.
