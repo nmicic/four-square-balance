@@ -36,13 +36,13 @@ nav button[aria-current=page]{color:var(--cyan);border-color:currentColor}
 main.wrap{padding:20px 0}
 .title,.row,.controls,.lineitem,.equation,.dialogHead,footer.wrap{justify-content:space-between;gap:12px}
 .title,.row,.controls,.equation,.context,.samples,.picks,footer.wrap{flex-wrap:wrap}
-h1{font-size:clamp(24px,2.1vw,30px);line-height:1.24;font-weight:650;letter-spacing:-.02em}
+h1{font-size:28px;line-height:1.24;font-weight:650}
 h2{font-size:19px;line-height:1.34;font-weight:620}
 h3{font-size:16px;font-weight:600;line-height:1.44}
 p{color:var(--muted);font-size:15px}
 p+p{margin-top:9px}
-.intro{margin-top:6px}
 p b,strong{color:var(--ink)}
+.intro,.mapIntro{margin-top:6px}
 .cyan{color:var(--cyan)}
 .gold{color:var(--gold);text-decoration-color:#ffc37566}
 .red{color:var(--red)}
@@ -50,6 +50,8 @@ p b,strong{color:var(--ink)}
 .switch{border:1px solid #38404a;border-radius:6px;overflow:hidden;margin-left:5px}
 .switch button{font:500 14px var(--mono);width:clamp(32px,3vw,42px);height:34px;border-left:1px solid var(--line)}
 .switch button:first-child{border:0}
+.switch.witnesses{margin:0 0 12px;width:fit-content}
+.switch.witnesses button{width:auto;flex:none;padding:0 10px;font:inherit;font-size:13px;white-space:nowrap}
 .switch button:focus-visible{outline-offset:-3px}
 .switch button:hover,select:hover,.pager button:not(:disabled):hover,#close:hover{color:white;background:#27343e}
 .switch button[aria-pressed=true]{background:var(--cyan);color:var(--bg);font-weight:bold;outline-color:var(--bg)}
@@ -93,7 +95,8 @@ input[type=number]{width:150px;font-family:var(--mono)}
 @media(min-width:641px){
   .addends{grid-template-columns:max-content minmax(12px,1fr) max-content;column-gap:8px}
   .addends .term{display:grid;grid-template-columns:subgrid;grid-column:1/-1;column-gap:inherit}
-  .bandboard .term,.bandboard .sum strong{font-size:clamp(12px,1.04vw,14px)}
+  .bandboard .term,.bandboard .sum strong{font-size:13px}
+  .bandboard .calc .addends{grid-template-columns:max-content minmax(0,1fr) minmax(0,max-content)}
 }
 @media(min-width:901px) and (max-width:1000px){
   .bandboard .addends{grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:2px}
@@ -113,7 +116,7 @@ input[type=number]{width:150px;font-family:var(--mono)}
 .lineitem span{flex:none}
 .sum{border-top:1px solid #38434c;padding-top:8px;margin:0 0 10px}
 .equation{margin:9px 0 14px;border-top:1px solid var(--line);padding-top:10px;gap:5px 9px}
-.formula{font-size:clamp(14px,1.24vw,18px);color:var(--gold)}
+.formula{font-size:16px;color:var(--gold)}
 .calc .action{margin-top:auto}
 .long .pure{color:var(--cyan);margin:15px 0 10px}
 .long .value,.long .sum strong{font:13px/1.45 var(--mono);text-align:left}
@@ -126,16 +129,25 @@ input[type=number]{width:150px;font-family:var(--mono)}
   .bandboard .formula{font-size:13px}
 }
 
-.bandboard{margin:16px 0 14px}
+/* The picker stays in place. Reserve space for interval 44's fourth identity. */
+.bandmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));grid-auto-rows:32px;gap:4px;margin:12px 0 15px;max-height:104px;overflow:auto;scroll-snap-type:y mandatory;scrollbar-color:#56747e transparent}
+.bandmap button{padding:0;scroll-snap-align:start}
+.bandmap button{border:1px solid #304a53;min-height:30px;font:14px var(--mono);border-radius:4px;background:#1a3037;color:#9be0e9}
+.bandmap button:hover{background:#27505a;color:white}
+.bandmap button.quad{border-color:var(--gold);color:var(--gold)}
+.bandmap button[aria-pressed=true]{background:var(--cyan);color:#081417;font-weight:bold}
+.bandmap .quad[aria-pressed=true]{background:var(--gold)}
+.bandmap button:focus-visible{outline-offset:0;outline-color:white}
+.bandboard{margin:0 0 14px}
 .bandplot>p{margin-top:7px}
-.identities{display:grid;grid-auto-rows:minmax(34px,auto);align-content:start;margin:12px 0;gap:4px;min-height:110px}
+.identities{display:grid;grid-auto-rows:minmax(34px,auto);align-content:start;margin:12px 0;gap:4px;min-height:148px}
 .identities button{display:grid;grid-template-columns:auto auto 1fr auto;justify-content:initial;text-align:left;background:#1b2229;border:1px solid #29323b;
   border-radius:5px;padding:5px 9px;gap:10px;font:clamp(12px,1.04vw,14px)/1.5 var(--mono)}
 .identities button:hover{background:#253039;border-color:var(--cyan)}
 .identities .equals,.identities svg{color:var(--dim)}
 .success{margin-top:auto;border-left:2px solid #5cc18b;padding:0 0 0 14px}
 .success p{font-size:14px}
-.num{font-size:clamp(12px,1.08vw,14px);line-height:1.55;margin:5px 0}
+.num{font-size:14px;line-height:1.55;margin:5px 0}
 .note{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px}
 .note h2,.note h3{margin-bottom:6px}
 .note .callout{border-left:2px solid var(--gold);padding-left:16px}
@@ -154,6 +166,7 @@ th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
 th{font-size:13px;font-weight:550;color:var(--muted)}
 td:last-child{padding-right:0}
 td:nth-child(n+2):nth-child(-n+4){font:14px var(--mono)}
+.tablewrap td small{display:block;color:var(--muted);font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 tbody tr:hover{background:#151c21}
 footer.wrap{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding:13px 0 20px}
 footer a{margin-left:12px}
@@ -185,6 +198,8 @@ details p{margin-top:8px}
   nav button{height:51px}
   main.wrap{padding:13px 0 15px}
   .plot,.calc{padding:14px 17px}
+  .bandmap{margin:9px 0 12px}
+  .bandmap button{min-height:28px}
   .bandplot>p{margin-top:5px}
   .identities{margin:9px 0}
   .board:not(.bandboard){margin:12px 0 15px}
@@ -202,6 +217,7 @@ details p{margin-top:8px}
   .formula{font-size:14px}
   .legend{gap:10px}
   .context{gap:8px 18px}
+  .mapIntro{gap:5px}
   .exp{font-size:13px}
   .identities button{padding-inline:6px}
 }
@@ -228,6 +244,7 @@ details p{margin-top:8px}
   .identities button{font-size:14px}
   .plot,.calc{padding:16px}
   .lineitem,.equation{font-size:14px}
+  .bandmap button{min-height:32px}
   .exp{flex:1 1 415px}
   .switch{flex:1}
   .switch button{flex:1}
@@ -262,6 +279,7 @@ details p{margin-top:8px}
   .legend{font-size:12px}
   .pager{gap:5px}
   select{font-size:13px;padding:0 6px}
+  .bandmap button{font-size:13px}
   .identities{min-height:0}
   .identities button{font-size:12px;gap:4px}
   .success .row{gap:4px}
@@ -281,11 +299,15 @@ details p{margin-top:8px}
   .identities button{grid-template-columns:auto auto 1fr auto}
   .identities button span:nth-child(3){text-wrap:balance}
   .calc:not(.long) .term{display:grid;grid-template-columns:auto 1fr auto}
-  .bandboard .calc .term,.bandboard .calc .sum{display:flex}
   .bandboard .term .value,.bandboard .sum strong{flex-basis:100%}
-  .bandboard .term .value,.bandboard .sum strong{font-size:clamp(10px,3.15vw,13px)}
+  .bandboard .term .value,.bandboard .sum strong{font-size:12px}
+  .bandboard .calc:not(.long) .term,.bandboard .sum{display:flex;flex-wrap:wrap;gap:0 6px}
+  .bandboard .value,.bandboard .sum strong{overflow-wrap:normal}
   .track{min-width:8px}
   .action{width:100%}
+  .bandmap button{font-size:12px;min-height:28px}
+  .switch.witnesses button{padding:0 6px;font-size:12px}
+  h1{font-size:23px}
   .controls:has(#scrub) .pager{width:100%;justify-content:center}
 }
 @media(max-width:380px){
@@ -310,7 +332,6 @@ details p{margin-top:8px}
   .identities button svg{display:none}
   .calc{padding-inline:10px}
   .calc .term{font-size:11.5px}
-  .calc .term .value{letter-spacing:-.45px}
   .calc .addends{grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:4px}
 }
 @media(max-width:350px){

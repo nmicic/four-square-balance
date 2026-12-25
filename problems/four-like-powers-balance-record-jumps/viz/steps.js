@@ -2,7 +2,17 @@
 const archive="https://github.com/nmicic/four-square-balance/tree/v1.0.0/problems/four-like-powers-balance-record-jumps";
 const published="https://nmicic.github.io/four-square-balance/viz/";
 const publishedFiles=archive.replace("/tree/","/blob/");
+const quarticStudy="https://github.com/nmicic/quartic-414-search/tree/v1.0.0/p0088";
+const tables=quarticStudy.replace("/tree/","/blob/");
 const sources={
+  braun:"https://arxiv.org/pdf/2603.05549v4#page=7",
+  research:"https://github.com/nmicic/quartic-414-search/tree/main/p0088", problem:"https://lefttosolve.com/p/do-balance-gap-records-for-four-p-th-powers-always-increase-p-0088",
+  study:quarticStudy, release:"https://doi.org/10.5281/zenodo.25642429",
+  arrivals:archive.replace("/v1.0.0/","/main/")+"/viz#first-arrivals",
+  arrivalData:publishedFiles.replace("/v1.0.0/","/main/")+"/viz/arrival-data.js",
+  offsets:tables+"/offsets-20m.csv", pairs:tables+"/two-roots-20m.csv",
+  blocks:tables+"/blocked-20m.csv", delays:tables+"/delays-500000.csv",
+  replay:quarticStudy+"#reproduce", consecutive:tables+"/CONSECUTIVE.md",
   latest:archive.replace("/v1.0.0/","/main/"), finite:archive+"#finite-evidence",
   quartic:publishedFiles+"/checks/quartic.cpp", higher:publishedFiles+"/checks/higher.cpp",
   verifyFirst:publishedFiles+"/checks/height_98945.cpp",
@@ -22,6 +32,7 @@ const sources={
   lps:"https://doi.org/10.1090/S0025-5718-1967-0222008-0",
   zenodo:"https://doi.org/10.5281/zenodo.25310434"
 };
+const local=(path,label)=>`<a href="checks/${path}" target="_blank" rel="noopener">${label}</a>`;
 const ref=(id,label)=>`<a href="${sources[id]}" target="_blank" rel="noopener">${label}</a>`;
 const eq=(...lines)=>`<div class="math">${lines.map(x=>`<div>${x}</div>`).join("")}</div>`;
 const section=(heading,body)=>`<section><h3>${heading}</h3>${body}</section>`;
@@ -79,7 +90,7 @@ function threshold(h,k) {
     <p>The first possible input is ${fmt(power(d,k))}. If four smaller roots make it too, we need a later sum to reach that height.</p>`;
 }
 function intervalSteps() {
-  const {blockers,h,witness:w}=blockedExample, lo=blockers[0].d, hi=blockers.at(-1).d;
+  const {blockers,h}=BANDS[bandIndex], w=BANDS[bandIndex][witnessType], lo=blockers[0].d, hi=blockers.at(-1).d;
   return `<p>For each root, subtract the lower bound at its fourth power. The result is a ceiling on the gap. It never falls as the root increases.</p>
     ${eq(...[lo-1,...blockers.map(x=>x.d),hi+1].map(d=>`${fmt(d)} − ${fmt(d-bound(d,4))} = <strong>${fmt(bound(d,4))}</strong>${lo<=d&&d<=hi?"  ✓":""}`))}
     <p>Only roots ${fmt(lo)} through ${fmt(hi)} have an upper bound of ${fmt(h)}. The next height can’t appear before ${fmt(hi+1)}⁴.</p>
@@ -88,7 +99,7 @@ function intervalSteps() {
     <details><summary>Calculate all the lower bounds</summary>${[lo-1,...blockers.map(x=>x.d),hi+1].map(d=>rootBound(d,4)).join("")}</details>`;
 }
 function blockedSteps(i) {
-  const b=blockedExample,{d,roots,scale}=b.blockers[i], base=d/scale;
+  const b=BANDS[bandIndex],{d,roots,scale}=b.blockers[i], base=d/scale;
   const primitive=roots.map(x=>x/scale), cap=d-b.h;
   const result=total(roots,4);
   if(result!==power(d,4)||Math.max(...roots)>=d) throw Error("Invalid blocking equation");
@@ -100,28 +111,26 @@ function blockedSteps(i) {
     ${eq(`${fmt(base)}⁴ = ${rootSum(primitive,4)} = ${fmt(power(base,4))}`,
       ...[base,...primitive].map(x=>`${fmt(x)} × ${fmt(scale)} = ${fmt(x*scale)}`))}
     <details><summary>Multiply out the original identity</summary>${expand(primitive,4)}</details>
-    <p>${ref("wr","Wróblewski’s table")} · ${ref("infinite","Published identities and scaling factors")}</p>`)}`;
+    <p>${ref("study","Quartic identities and sources")} · ${ref("blocks","Primitive divisors by band")}</p>`)}`;
 }
 function offsetSteps() {
-  const b=blockedExample,w=b.witness,t=w.roots.slice(0,3),u=total(t,4);
+  const b=BANDS[bandIndex],w=b[witnessType],t=w.roots.slice(0,3),u=total(t,4);
   return `<p>The <b>offset</b> is the amount added to a single fourth power. We get it by adding up three smaller fourth powers.</p>
     ${expand(t,4)}${section("Add this to the largest power",eq(`${fmt(w.d)}⁴ = ${fmt(power(w.d,4))}`,`${fmt(power(w.d,4))} + ${fmt(u)} = ${fmt(total(w.roots,4))}`))}
-    <p>Adding 1 takes us to the very next integer. ${ref("first","The first-location check")} rules out any smaller maximum.</p>
+    <p>${isFirst(b)?`Adding 1 takes us to the very next integer. ${ref("first","The first-location check")} rules out any smaller maximum.`:"This is one sum that works. It may be possible to add less."}</p>
     ${openBtn("sum","Calculate its gap")} · ${openBtn("interval","Check the next threshold")}`;
 }
 function reductionSteps() {
-  const {witness:w}=blockedExample;
-  const n=total(w.roots,4);
-  return `<p>The roots ${w.roots.map(fmt).join(", ")} make the sum. Could we make it with all four roots at most ${fmt(w.d-1)}?</p>
-    ${eq(`${fmt(w.d)}⁴ + 1 = ${fmt(n)}`)}
-    ${section("Use the remainders to narrow the search",`<p>Divide a fourth power by 16 or by 5. Its remainder is always 0 or 1. This sum leaves 1 in both divisions.</p>
-      ${eq(...[16n,5n].map(q=>`${fmt(n)} = ${q} × ${fmt(n/q)} + ${n%q}`))}
-      <p>Exactly one root must be odd and exactly one must be indivisible by 5. They can be the same root or two different roots.</p>
-      <details><summary>Check all possible remainders</summary>
-      ${[16,5].map(q=>eq(...Array.from({length:q},(_,x)=>`${x}⁴ = ${fmt(power(x,4))} = ${q} × ${fmt(power(x,4)/BigInt(q))} + ${power(x,4)%BigInt(q)}`))).join("")}</details>`)}
-    ${section("Check every remaining possibility",`<p>The ${ref("verifyFirst","published verifier")} checks both cases. It found no solution with four smaller roots. That proves the smallest possible maximum is ${fmt(w.d)}.</p>
-      <p>${ref("first","Read the search method and reproduction instructions")}</p>`)}`;
+  const w=BANDS[bandIndex][witnessType],{scale,core,delta}=reduced(w);
+  const r=w.roots.map(x=>x/scale);
+  return `<p>We need to rule out every way to make this sum using four roots below ${fmt(w.d)}. The saved search can often use smaller numbers first.</p>
+    ${section("Divide out common factors of 2 and 5",eq(...w.roots.map((x,i)=>`${fmt(x)} ÷ ${fmt(scale)} = ${fmt(r[i])}`),`Added amount after division = ${rootSum(r.slice(0,3),4)} = ${fmt(delta)}`))}
+    <p>${scale===1?"No shared factor of 2 or 5 remains. The search uses the original sum.":"Every fourth power leaves remainder 0 or 1 when divided by 16 or by 5. For the sum to divide evenly, all four remainders must be 0. So every possible set of roots shares the corresponding factor 2 or 5. Repeat until neither applies."}</p>
+    ${section("Search the reduced sum",eq(`${fmt(core)}⁴ + ${fmt(delta)} = ${fmt(power(core,4)+delta)}`,`${fmt(scale)}⁴ × ${fmt(power(core,4)+delta)} = ${fmt(total(w.roots,4))}`))}
+    <p>The search found no four roots from 0 through ${fmt(core-1)} that work together. Multiplying back gives the smallest possible maximum, ${fmt(core)} × ${fmt(scale)} = ${fmt(w.d)}.</p>
+    <p>${ref("replay","Replay both smaller-root searches")} · ${ref(witnessType==="pair"?"pairs":"offsets","Witness table")}</p>`;
 }
+
 
 function delaySteps() {
   const {h,u,d}=atHeight(examples[p],p);
@@ -129,10 +138,10 @@ function delaySteps() {
   return `<p>At height ${fmt(h)}, the first possible root is ${fmt(d)}. ${openBtn("threshold","Check that root")}.</p>
     ${p===5?`<p>Multiply each root of the ${ref("fifth","Lander–Parkin identity")} by ${fmt(d/144)}.</p>
     ${eq(`${rootSum([27,84,110,133],5)} = 144⁵`,...[27,84,110,133,144].map(x=>`${x} × ${fmt(d/144)} = ${fmt(x*d/144)}`))}`:""}
-    ${blocks.map((r,i)=>section(`Offset +${i} fails`,eq(`${powLabel(d,p)} + ${i} = ${fmt(power(d,p)+BigInt(i))}`,`${rootSum(r,p)} = ${fmt(total(r,p))}`,`Largest root ${fmt(r[3])} &lt; ${fmt(d)}`)+`<details><summary>Multiply out all four powers</summary>${expand(r,p)}</details>`)).join("")}
-    ${u===16?"<p>With three extra roots of 0 or 1, the most we can add is 1 + 1 + 1 = 3. The next root, 2, adds 2 × 2 × 2 × 2 = 16. This rules out additions of 4 through 15.</p>":""}
+    ${Object.entries(blocks).map(([i,r])=>section(`Offset +${i} fails`,eq(`${powLabel(d,p)} + ${i} = ${fmt(power(d,p)+BigInt(i))}`,`${rootSum(r,p)} = ${fmt(total(r,p))}`,`Largest root ${fmt(r[3])} &lt; ${fmt(d)}`)+`<details><summary>Multiply out all four powers</summary>${expand(r,p)}</details>`)).join("")}
+    ${u>=16?"<p>With three extra roots of 0 or 1, the most we can add is 1 + 1 + 1 = 3. The next root, 2, adds 2 × 2 × 2 × 2 = 16. This rules out additions of 4 through 15.</p>":""}
     ${section(`Offset +${u} works`,eq(`${fmt(power(d,p))} + ${u} = ${fmt(power(d,p)+BigInt(u))}`)+openBtn("sum","See the successful calculation"))}
-    <p>${ref("checks","Search method and verification code")}</p>`;
+    <p>${p===5&&h>3874?local("verify-offsets.cjs","Verify the offset"):ref(p===4?"replay":"checks","Search method and verification code")}</p>`;
 }
 function allDelays() {
   const entries=Object.entries(RECORDS[p].offsets);
@@ -141,7 +150,8 @@ function allDelays() {
   return `<p>A delay means the first eligible power has a smaller representation. Choose a height to inspect the first sum that works.</p>
     ${eq(`${groups.map(g=>g.length).join(" + ")} = ${entries.length} delayed records`,
       `${fmt(RECORDS[p].limit)} − ${entries.length} = ${fmt(RECORDS[p].limit-entries.length)} with no delay`)}
-    ${groups.map((g,i)=>section(`+${offsets[i]} · ${g.length} ${g.length===1?"height":"heights"}`,`<div class="picks">${g.map(([h])=>inputBtn(+h,fmt(+h))).join("")}</div>`)).join("")}`;
+    ${groups.map((g,i)=>`<details ${g.length<=26?"open":""}><summary>+${offsets[i]} · ${fmt(g.length)} ${g.length===1?"height":"heights"}</summary>
+      <div class="picks">${g.map(([h])=>inputBtn(+h,fmt(+h))).join("")}</div></details>`).join("")}`;
 }
 function cubesProof() {
   const counts=jobs.map(j=>j[2]);
@@ -226,45 +236,101 @@ function shapeMath() {
     <p>For ${names[k].toLowerCase()}, we list the first 512 distinct positive sums. We try the smallest maximum first, then minimize the remaining roots from largest to smallest. Position measures proportions. The gap still comes from subtracting the lower bound.</p>
     <p>${ref("code","Original square projection")} · ${ref("familyCode","Family and trajectory viewers")}</p>`;
 }
+function higherProof(k) {
+  const max=rootsThrough[k], h=bound(max,k), d=firstRoot(h,k);
+  const key=k===5?`<p>The ${ref("checks","original search")} locates records through 3,874. For larger roots we use ${ref("braun","Braun’s Tables 1 and 3")}, assuming complete nonnegative coverage through 2,760,000. The partial search beyond that is excluded.</p>
+    ${section("Which powers could fail?",`<p>All possible blocked roots here are multiples of 144 or 85,359. Both are divisible by 3. If the first eligible root is blocked, the next one can’t be, and it lies in the same interval. The two starting identities are</p>
+    ${eq(`${rootSum([27,84,110,133],5)} = 144⁵`,`${rootSum([55,3183,28969,85282],5)} = 85,359⁵`)}
+    <details><summary>Check both sums</summary>${expand([27,84,110,133],5)}${expand([55,3183,28969,85282],5)}</details>`)}
+    ${section("Count the first locations",eq("26 earlier delays + 9 later checks = 35 delays through height 5,264",
+      "659,821 pure powers + 9 additions of 1 = 659,830 new exact locations",
+      "668,311 − 3,874 − 659,830 = 4,607 still bounded",
+      "5,264 + 1 = 5,265, the first unresolved location")+
+      `<p>${local("generate.cjs","Counting program")} · ${local("fifth-counts.json","Counts")} · ${local("verify-offsets.cjs","Nine checks")} · ${local("fifth-offset-run.jsonl","Results")}</p>`)}`
+    :k<=7?`<p>The ${ref("checks","published search")} checks the first eligible root at each height by splitting possible smaller representations into two pairs. All the first powers worked.</p>`:
+    k===8?`<p>${ref("checks","The original scan")} found 2,545 heights. The replay checked all pure powers through root 60,000. The total is 2,545 + 7,001 = 9,546 positive heights.</p>
+    <p>${local("verify-eighth.cjs","Eighth-power search")} · ${local("eighth-run.json","Results")}</p>`:
+    k<12?`<p>${k===10?"Tenth powers have remainder 0 or 1 upon division by 11. Divide out shared factors of 11. The remaining target must match a smaller root modulo 11¹⁰. All the tested residues are distinct.":"For each first possible root, the search checks every possible pair of larger roots and looks up the remaining pair by its exact sum."} No delay was found through root 16,000.</p>
+    <p>${local("ninth_to_eleventh.cpp","Search code")} · ${local("ninth_to_eleventh.txt","Results")}</p>`:
+    latticeProof(k);
+  return key+section("Height at the root limit",`<p>The root limit is where the search ends. A record can start a few roots earlier.</p>${rootBound(max,k)}`)+
+    section("First root with this upper bound",eq(`${fmt(d-1)} − ${fmt(d-1-bound(d-1,k))} = ${fmt(h-1)}`,`${fmt(d)} − ${fmt(d-h)} = ${fmt(h)}`,`${powLabel(d,k)} = ${fmt(power(d,k))}`)+
+    `<p>${k===5?"This is a height-coverage result. The chart stops at the last uninterrupted set of exact first locations.":"This power is the last exact record in the checked range."}</p>`);
+}
+
+
+function latticeProof(k) {
+  const run=RECORDS[k].lattice;
+  const {q,D,limit,pairs,primitive,survive,firstSurvivor}=run;
+  const d=BigInt(firstSurvivor.d), x=BigInt(firstSurvivor.x), prime=BigInt(q);
+  const a=power(d,k), b=power(x,k), divisor=power(prime,k);
+  const t=(a-b)/divisor, remainder=t%prime;
+  if(survive!==1 || t*divisor!==a-b || remainder<=3n || Number(D)!==rootsThrough[k]) throw Error("Unchecked lattice extension");
+  return `<p>Can four roots smaller than <b>d</b> make exactly <b>d${sup[k]}</b>? The lattice search uses congruences to narrow this down to one pair of roots. A second check in the project rules that pair out.</p>
+    ${section("1. Find the pairs worth testing",`<p>Divide a number raised to power ${k} by ${q}. Its remainder can only be 0 or 1. If d divides evenly by ${q}, all four roots must too. Divide them all by ${q} and repeat. Otherwise exactly one root, called <b>x</b>, leaves a nonzero remainder.</p>
+      <details><summary>Test all ${q} possible remainders</summary>
+      ${eq(...Array.from({length:Number(q)},(_,i)=>`${powLabel(i,k)} = ${fmt(power(i,k))} = ${q} × ${fmt(power(i,k)/prime)} + ${power(i,k)%prime}`))}</details>
+      <p>The other three roots are multiples of ${q}. So the difference between d${sup[k]} and x${sup[k]} must be a multiple of ${q}${sup[k]}. A lattice is a grid of integer pairs that lets the search check this condition without trying every root one by one.</p>
+      <p>The ${local("verify-power-lattices.cjs","lattice program")} searched through root ${fmt(BigInt(D))}. These counts come from its ${local("lattice-replay.jsonl","saved runs")}.</p>
+      ${eq(`${fmt(pairs)} pairs − ${fmt(pairs-primitive)} with common factors = ${fmt(primitive)}`,
+        `${fmt(primitive)} − ${fmt(primitive-survive)} excluded by other divisions = 1 pair`,
+        `d = ${fmt(d)}, x = ${fmt(x)}`, `Limit before the final test = ${fmt(d)} − 1 = ${fmt(BigInt(limit))}`)}`)}
+    ${section("2. Test the final pair",`<p>Subtract the power of x and divide by ${q}${sup[k]}. The result, called <b>T</b>, would have to be a sum of three ${k}th powers. Each leaves 0 or 1 when divided by ${q}, so the only possible remainders are 0, 1, 2 and 3.</p>
+      ${eq(`T = (${powLabel(d,k)} − ${powLabel(x,k)}) ÷ ${powLabel(prime,k)}`,
+        `T ÷ ${q} leaves remainder <strong>${remainder}</strong>`,`${remainder} &gt; 3, so this pair fails.`, "1 − 1 = 0 pairs left")}
+      <details><summary>Multiply out both powers and check the division</summary>
+        ${eq(...[d,x,prime].map(y=>`${powLabel(y,k)} = ${product(y,k)} = ${fmt(power(y,k))}`),
+          `${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}`,`T = ${fmt(a-b)} ÷ ${fmt(divisor)} = ${fmt(t)}`,
+          `${fmt(t)} = ${fmt(t/prime)} × ${q} + <strong>${remainder}</strong>`)}</details>
+      <p>The extra check extends coverage to ${fmt(BigInt(D))}. We can now use every single power in this range with three zeros. ${local("../records.py","Check the extra test in the data generator")} · ${local("README.md","Reproduce both stages")}</p>`)}
+    ${k===12?`<details><summary>Compare the original 10-million-root check</summary>
+       <p>The earlier search and a separate check that builds the remainders one digit at a time found the same nine pairs.</p>
+       ${eq("10,000,000 − 769,230 multiples of 13 = 9,230,770 roots",
+        "19 pairs − 10 removed by common factors = 9 pairs","5 excluded by 2¹² + 4 excluded by 5¹² = 9","9 − 9 = 0 left",
+        "9,999,993 − 8,908,981 = 1,091,012")}
+       <p>${local("verify-p12.cjs","Residue search")} · ${local("replay.json","All nine cases")} · ${local("twelfth.py","Independent check")}</p>
+       ${rootBound(10000000,12)}${rootBound(9999993,12)}</details>`:""}`;
+}
+
+
 function proof(k) {
   if(k===2) return `<p>The ${ref("squares","37 recorded sums")} below 10⁹ = 1,000,000,000 come from the ${ref("oeis","square record list")}. Expand a sum to check the arithmetic.</p>
     ${square.map(({n,h,r})=>`<details><summary>${fmt(n)} · gap ${fmt(h)}</summary>${expand(r,2)}${capWork(n,2,r[3]-h)}${eq(`${fmt(r[3])} − ${fmt(r[3]-h)} = ${fmt(h)}`)}</details>`).join("")}`;
   if(k===3) return cubesProof();
+  if(k!==4) return higherProof(k);
   const max=rootsThrough[k], h=RECORDS[k].limit, d=firstRoot(h,k);
   const u=RECORDS[k].offsets[h]||0, count=Object.keys(RECORDS[k].offsets).length;
-  const detail=k===4?
-    section("How late were the records?",`<p>At 296 heights the first possible power can also be made with smaller roots. Adding a little more makes the record possible. The ${ref("quartic","fourth-power program")} prints the smaller roots for each failed attempt.</p>
-      ${eq("265 delays of 1 + 23 of 2 + 7 of 3 + 1 of 16 = 296 delays")}
-      <p><button class="link" data-power="4" data-input="2185">See why height 2,185 needs an extra 16</button></p>`):
-    k===5?section("Why the 26 delays occur",`<p>In this range, the first possible root at each delayed height is a multiple of 144. Multiplying the roots of the ${ref("fifth","Lander–Parkin identity")} by the same factor gives a smaller way to make that power.</p>
-      ${eq(`${rootSum([27,84,110,133],5)} = 144⁵ = ${fmt(power(144,5))}`)}
-      <details><summary>Check the multiplication</summary>${expand([27,84,110,133],5)}</details>
-      <p>The search checks separately that adding 1 is enough in each case. <button class="link" data-power="5" data-input="209">Try height 209</button></p>`):
-    `<p>For every height in this scan, the first possible power worked. The ${ref("higher","search program")} checks whether two pairs of smaller powers could make that same total.</p>`;
-  const coverage=k===4?section("What the separate larger search found",`<p>For each height through 1,171,572, the ${ref("finite","research note")} reports a sum reaching it before any larger gap could appear. Such a sum is called a witness. There may be an earlier sum with that same gap.</p>
-    ${eq("4,000,000 − 2,828,428 = 1,171,572")}
-    <details><summary>Calculate the upper bound at root 4,000,000</summary>${rootBound(4000000,4)}</details>
-    <p>Independent searches confirmed coverage through height 351,471. Beyond that point, one solver supplied the witnesses. The published programs reproduce the exact record table. The larger search is described separately in the note.</p>
-    <p>One later location has its own ${ref("first","exact verification")}. <button class="link" data-view="bands">Work through height 98,945</button></p>`):"";
-  return `<p>The ${ref("finite","published table")} gives consecutive record heights from 0 to ${fmt(h)}. At each height the ${ref("checks","exact search")} tries the earliest possible power, then additions in order until the largest root cannot be lowered.</p>
+  const detail=
+    section("Which offsets worked?",`<p>Of 146,446 positive heights, 3,615 needed more than the first possible power. The ${ref("delays","delay table")} gives a smaller-root identity for every earlier candidate offset.</p>
+      ${eq("+1: 3,261 · +2: 267 · +3: 82 · +16: 4 · +18: 1")}
+      <p><button class="link" data-power="4" data-input="126730">See why height 126,730 needs an extra 18</button></p>`);
+  const coverage=section("Beyond exact first locations",`<p>Mark multiples of 92,026 primitive positive identities and six primitive identities with a zero. For each height, check its band of eligible roots.</p>
+    ${eq("5,619,795 first powers + 237,923 later powers + 146 bands with offsets = 5,857,864 heights")}
+    <p>In the <button class="link" data-view="bands">146 fully blocked bands</button>, each witness reaches the height before the next band starts. This rules out a skip without necessarily locating the first occurrence.</p>
+    <details><summary>Why stop at 5,857,864?</summary>${rootBound(20000000,4)}<p>Root 20,000,000 works even though the last band ends at 20,000,002.</p></details>
+    <p>This depends on complete source lists and correct smaller-root searches. ${ref("study","Published evidence")} · ${ref("replay","Replay the checks")}</p>`);
+  return `<p>The ${ref("study","published results")} give consecutive record heights from 0 to ${fmt(h)}. At each height the ${ref("replay","exact search")} tests the first possible power, then additions in order until the largest root cannot be lowered.</p>
     ${eq(`${fmt(h)} positive heights − ${count} delays = ${fmt(h-count)} reached at the first power`)}
     ${detail}
     ${section("How the root limit gives the last height",rootBound(max,k))}
     ${section("Where that height first appears",eq(`${fmt(d-1)} − ${fmt(d-1-bound(d-1,k))} = ${fmt(h-1)}`,`${fmt(d)} − ${fmt(d-h)} = ${fmt(h)}`,`${powLabel(d,k)}${u?" + "+u:""} = ${fmt(power(d,k)+BigInt(u))}`)+
-      `<p><button class="link" data-power="${k}" data-input="${h}">View the last record in this scan</button> · ${ref("checks","Methods and checksums")}</p>`)}
+      `<p><button class="link" data-power="${k}" data-input="${h}">View the last record in this scan</button> · ${ref("replay","Methods and checksums")}</p>`)}
     ${coverage}`;
 }
 function sourceList() {
   const part=(title,links)=>section(title,`<div class="sources">${links.map(([key,label])=>ref(key,label+" ↗")).join("")}</div>`);
   return `<p>The calculations in this viewer work offline. These links open public sources, including the programs used for the published checks.</p>`+
+    part("Fourth powers",[["problem","Left to Solve P-0088"],["research","Latest research"],["study","20M results"],["release","Archived catalog"],["delays","Exact delays"],["blocks","All blocked bands"],["offsets","General offsets"],["pairs","Two-root offsets"],["replay","Replay instructions"],["consecutive","Consecutive obstructions"]])+
     part("Research note and records",[["note","Research note v1.0.0"],["zenodo","Zenodo archive"],["finite","Published table"],["latest","Current research note"],["squares","Square decompositions"],["squareTable","Square input table"],["minimum","OEIS A122921"],["oeis","OEIS A396760"]])+
     part("Verification programs",[["cubes","Cubic verifier and proof"],["checks","Methods and checksums"],["quartic","Fourth-power scan"],["higher","General power scan"],["first","Proof for height 98,945"],["verifyFirst","Code for height 98,945"]])+
+    section("Higher powers",`<p>${ref("braun","Braun’s fifth-power search")} · ${local("README.md","Reproduce the higher-power checks")} · ${local("lattice-replay.jsonl","Lattice results")}</p>`)+
     part("Related mathematics",[["infinite","Infinitely many blocked groups"],["wr","Wróblewski’s identities"],["go","Eugene Go’s public fourth-power list"],["fifth","Lander and Parkin’s identity"],["lps","Lander, Parkin and Selfridge"],["occurrence","Why every gap recurs"]])+
     part("Earlier visualizations",[["geometry","Four-square geometry"],["shells","Square shells"],["code","Square viewer code"],["collection","Power-balance collection"],["family","Families"],["trajectory","Trajectories"],["familyCode","Family viewer code"]]);
 }
 
 function infinite() {
-  return `<p>A smaller representation stays smaller when all roots are multiplied by the same number. These four identities give building blocks for long runs of blocked roots.</p>
+  return `<p>The ${ref("consecutive","extended constructions")} give infinitely many runs of at least 3,529 heights with no pure witness, and separately 28 consecutive heights where even one auxiliary fourth power cannot suffice. Neither proves a skip.</p>
+    <p>A smaller representation stays smaller when all roots are multiplied by the same number. These four identities give building blocks for long runs of blocked roots.</p>
     ${[[16891,412,10850,11015,15160],[353,30,120,272,315],[168911,7320,32427,133050,149500],[2501,1130,1190,1432,2365]].map(([d,...r])=>`<details><summary>${fmt(d)}⁴ = ${rootSum(r,4)}</summary>${expand(r,4)}</details>`).join("")}
     <p>These four targets share no common factors in pairs. The Chinese remainder theorem lets us arrange four consecutive multiples, one of each target in order. The pattern repeats after the product of those targets.</p>
     ${eq("16,891 × 353 × 168,911 × 2,501 = "+fmt(16891n*353n*168911n*2501n))}
@@ -284,7 +350,10 @@ function previousWork() {
   prior.focus.focus({preventScroll:true});
 }
 function showWork(id) {
+  arrivals.pause();
   const screens={
+    arrivalMath:["Check this input",arrivals.math],
+    arrivalTable:["First arrivals by height",arrivals.table],
     guide:["How the gap works",guide],
     sum:["Calculate the gap",()=>sumSteps(current())],
     threshold:["Find the first possible root",()=>threshold(examples[p],p)],
@@ -309,6 +378,7 @@ function showWork(id) {
   document.getElementById("back").hidden=!workHistory.length;
   heading.textContent=title;
   body.innerHTML=html;
+  if(id==="arrivalTable") tableLabels(body);
   if(!work.open) work.showModal();
   else document.getElementById("close").focus({preventScroll:true});
   body.scrollTop=0;

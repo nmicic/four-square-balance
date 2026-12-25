@@ -1,0 +1,84 @@
+#splits .splitTools{margin:16px 0 0;gap:8px 20px}
+#splits .splitTools p{flex:1 1 330px;color:var(--ink)}
+#splits .inline{gap:12px;flex-wrap:wrap}
+#splits .splitChoices{margin-left:0}
+#splits .splitChoices button{width:auto;padding:0 12px;font-size:14px;font-weight:550;font-family:inherit}
+#splits .splitBoard{grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);background:#171c21}
+#splits .splitBoard .plot{min-height:320px}
+#splits .splitKey{font-size:13px;color:var(--muted)}
+#splits .splitKey::before,#splits .splitEnd::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:2px}
+#splits .splitTree{--arm:clamp(16px,2.4vw,36px);--edge:1px solid #536975;list-style:none;padding:0;margin:auto;align-self:center;max-width:100%}
+#splits .splitTree ul{list-style:none;padding:0 0 0 var(--arm);margin:0 0 0 var(--arm);position:relative}
+#splits .splitTree li{display:flex;align-items:center;position:relative;margin:0;padding:0;font:14px/1.4 var(--mono);white-space:nowrap}
+#splits .splitTree button,#splits .splitEnd{background:#1b2228;border-radius:5px;border:1px solid #34414a;margin:4px 0;padding:6px 10px}
+#splits .splitTree button{min-height:36px;color:var(--cyan);background:#193238;border-color:#37636b}
+#splits .splitTree button[aria-expanded=true]{color:var(--gold);background:#332c22;border-color:#69553c}
+#splits .splitTree button:hover{color:white;border-color:currentColor}
+#splits .splitTree button span{font-size:17px;line-height:1}
+/* Each sibling shares a line with its neighbors, ending halfway through the first and last. */
+#splits .splitTree ul::before,#splits .splitTree ul>li::before,#splits .splitTree ul>li::after{content:"";position:absolute;top:50%;width:var(--arm);border-top:var(--edge)}
+#splits .splitTree ul::before,#splits .splitTree ul>li::before{left:calc(-1 * var(--arm))}
+#splits .splitTree ul>li::after{top:0;bottom:0;left:calc(-1 * var(--arm));width:0;border-top:none;border-left:var(--edge)}
+#splits .splitTree ul>li:first-child::after{top:50%}
+#splits .splitTree ul>li:last-child::after{bottom:50%}
+#splits .splitBoard .plot>.row{margin-bottom:10px}
+#splits .splitNumber{font:15px/1.55 var(--mono);margin:12px 0;overflow-wrap:anywhere}
+#splits .splitNumber strong{font:550 clamp(15px,1.55vw,20px)/1.4 var(--mono);display:block;color:var(--gold)}
+#splits .splitFacts{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line);margin:0 0 12px;padding-bottom:12px}
+#splits .splitFacts b{color:var(--ink);font:550 17px var(--mono)}
+#splits .splitEquation,#splits .splitValue{font:14px/1.8 var(--mono);margin-top:8px;overflow-wrap:anywhere}
+#splits .splitEquation span{display:inline-block;color:var(--cyan)}
+#splits .splitValue:last-child{border-top:1px solid var(--line);padding-top:7px}
+#splits .splitCaution{max-width:90ch;margin:0 0 11px}
+#splits .context{justify-content:space-between}
+@media(min-width:901px){
+  #splits .splitBoard .calc{align-self:start;position:sticky;top:0}
+  #splits .splitBoard{overflow:visible}
+  #splits .splitBoard .plot{border-radius:8px 0 0 8px}
+  #splits .splitBoard .calc{border-radius:0 8px 8px 0}
+}
+@media(max-width:1110px){
+  #splits .splitTree{--arm:15px}
+  #splits .splitTree li{font-size:13px}
+}
+@media(max-width:900px){
+  #splits .splitBoard{grid-template-columns:minmax(0,1fr)}
+  #splits .splitBoard .plot{min-height:0}
+  #splits .splitBoard .calc{grid-row:1;border-top:none;border-bottom:1px solid var(--line)}
+  #splits .splitNumber strong{display:inline}
+  #splits .splitNumber,#splits .splitFacts{margin:6px 0}
+  #splits .splitFacts{padding-bottom:7px}
+}
+/* Indent deeper generations. Nesting seven columns would overflow small screens. */
+#splits .splitTree ul ul{--join:14px}
+#splits .splitTree ul ul li{display:block}
+#splits .splitTree ul ul>li::before{top:22px}
+#splits .splitTree ul ul>li:first-child::after{top:22px}
+#splits .splitTree ul ul>li:last-child::after{bottom:auto;height:22px}
+#splits .splitTree ul ul ul{margin-left:var(--join);padding-left:var(--join)}
+#splits .splitTree ul ul ul::before{display:none}
+#splits .splitTree ul ul ul>li::before{left:calc(-1 * var(--join));top:22px;width:var(--join)}
+#splits .splitTree ul ul ul>li::after,#splits .splitTree ul ul ul>li:first-child::after{top:0;left:calc(-1 * var(--join))}
+#splits .splitTree ul ul ul>li:last-child::after{bottom:auto;height:22px}
+#splits .splitTree ul ul .splitEnd{display:inline-block;line-height:22px}
+@media(max-width:620px){
+  #splits .splitTree{margin:0;align-self:start;--join:14px}
+  #splits .splitTree li{display:block}
+  #splits .splitTree ul{margin-left:var(--join);padding-left:var(--join)}
+  #splits .splitTree ul::before{display:none}
+  #splits .splitTree ul>li::before{left:calc(-1 * var(--join));top:22px;width:var(--join)}
+  #splits .splitTree ul>li::after,#splits .splitTree ul>li:first-child::after,#splits .splitTree ul ul>li:first-child::after{top:0;left:calc(-1 * var(--join))}
+  #splits .splitTree ul>li:last-child::after{bottom:auto;height:22px}
+  #splits .splitBoard .plot>.row{margin-bottom:6px}
+  #splits .splitTools{margin-top:10px}
+  #splits .splitTools .action{width:auto}
+  #splits .splitTools .inline{gap:9px}
+  #splits .splitEnd{display:inline-block;line-height:22px}
+  #splits .splitChoices button{padding-inline:7px}
+  #splits .splitBoard p{font-size:13px}
+  #splits .splitEquation{font-size:13px}
+  #splits .splitFacts{gap:4px 12px}
+}
+@media(max-width:390px){
+  #splits .splitTree,#splits .splitTree ul ul{--join:10px}
+}

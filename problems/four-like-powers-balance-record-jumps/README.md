@@ -1,11 +1,16 @@
 # Record heights for sums of four like powers
 
-Nenad Micic · Original question 7 December 2026 · Revised question 16 December 2026 · Note updated 17 December 2026
+Nenad Micic · Original question 7 December 2026 · Revised question 16 December 2026 · Note updated 26 December 2026
 
 **Open question.** For every integer $p\ge 4$, do successive strict records
 of the balance gap for four nonnegative $p$-th powers always increase by one?
 
-**[Explore the interactive visualization](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html)** — worked examples of record jumps, delayed records and blocked fourth powers.
+**[Explore the interactive visualization](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html)** · [Compare first arrivals](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html#first-arrivals) · [Inspect all 146 blocked bands](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html#blocked-powers) · [Evidence by exponent](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html#evidence)
+
+[Left to Solve P-0088](https://lefttosolve.com/p/do-balance-gap-records-for-four-p-th-powers-always-increase-p-0088) · [Original note](https://doi.org/10.5281/zenodo.25310434)
+
+**Latest P-0088 research (p = 4):** [results, tables and verification code](https://github.com/nmicic/quartic-414-search/tree/main/p0088) · [Raw Markdown](https://raw.githubusercontent.com/nmicic/quartic-414-search/main/p0088/README.md).
+The [20M summary below](#fourth-powers-through-root-20000000) uses the archived v1.0.0 data.
 
 The original question allowed $p=3$. The [cubic counterexample](cubic-counterexample/README.md)
 disproves that version. Here are two jumps; neither example requires a
@@ -176,7 +181,7 @@ which offsets succeed at those heights.
 
 ## Finite evidence
 
-For each exponent below, the strict record heights run from 0 to the
+In the original scans below, the strict record heights run from 0 to the
 indicated height in steps of one. The last column counts positive heights
 whose first occurrence was later than the first possible $d^p$.
 
@@ -202,19 +207,58 @@ $$
 Scaling explains why those pure powers fail. The search separately checks
 that adding 1 suffices in each tested case. These are finite observations.
 
-**Separate fourth-power search.** A larger computation found a witness for
-each positive height through 1,171,572 using roots through 4,000,000.
-For each $h$ it suffices to find one input with gap $h$ below the first
-$d^4$ with $B_4(d)=h+1$. The search need not find the earliest such input.
-Independent searches confirmed coverage through height 351,471. Above
-that height, one solver produced the witnesses. The arithmetic and
-coverage checks did not independently rule out smaller-root representations.
-The programs below reproduce the exact locations in the table, not this
-larger search.
+The [extended checks](viz/checks/README.md) cover powers 5 and 8 through
+12, plus 16 and 18. For fifth powers, assuming the nonnegative search in
+[Braun, Tables 1 and 3](https://arxiv.org/pdf/2603.05549v4#page=7) is
+complete, the exact prefix reaches height 5,264 and the no-skip check
+reaches 668,311. For 4,607 heights in that range the first location
+is bounded but not determined. No coverage is implied for exponents
+13, 14, 15 or 17.
+
+## Fourth powers through root 20,000,000
+
+The [quartic search](https://github.com/nmicic/quartic-414-search/tree/v1.0.0/p0088)
+found **no skipped height from 1 through 5,857,864** for $p=4$.
+This finite result depends on the coverage of the positive and zero-root
+tables and on the smaller-root searches. The general question remains open.
+
+For each height $h$, consider the band of roots with $B_4(d)=h$. One
+input with gap $h$ before the next band's first fourth power rules out a
+skip. It need not be the earliest input with that gap.
+
+| What works in the band | Heights |
+| --- | ---: |
+| The first eligible fourth power | 5,619,795 |
+| A later fourth power, after the first is blocked | 237,923 |
+| Only a nonzero offset: every pure fourth power is blocked | 146 |
+
+The search used 92,026 primitive positive identities and six primitive
+identities with a zero, including multiples of both kinds. The final band
+extends to 20,000,002, but root 20,000,000 already provides a witness.
+In each of the 146 fully blocked bands, a separate search also found a
+witness with just two distinct positive auxiliary roots and one zero.
+For example, at height 5,540,308 all four pure powers fail, but
+$18915795^4+150^4+650^4$ works. This need not be the first location.
+
+**Exact first locations** are known for the entire prefix through height
+146,446 (root limit 500,000). Of these heights, 3,615 are delayed:
+3,261 by 1, 267 by 2, 82 by 3, four by 16 and one by 18.
+At $d=432684$ the earlier possible offsets $0,1,2,3,16,17$ are all
+blocked; $18=1^4+1^4+2^4$ is the first that works. This prefix is part
+of the larger count above.
+
+Blocking can persist: [two constructions](https://github.com/nmicic/quartic-414-search/blob/v1.0.0/p0088/CONSECUTIVE.md)
+give infinitely many runs of 3,529 heights with all pure powers blocked,
+and separately runs of 28 heights where even a single auxiliary fourth
+power cannot suffice. Neither rules out offsets with two or three roots.
 
 ## Reproduction
 
-- [Extended searches, methods and checksums](checks/README.md) for the table above.
+- [Methods and checksums](checks/README.md) for the original scans.
+- [20M catalog, witness tables and replay instructions](https://github.com/nmicic/quartic-414-search/tree/v1.0.0/p0088#reproduce)
+  ([archived release](https://doi.org/10.5281/zenodo.25642429)). Checking
+  the sums alone does not exclude smaller-root representations.
+- [Visualization data and checks](viz/README.md).
 - [Cubic counterexample](cubic-counterexample/README.md) with its own verifier.
 - [Short Python check](check_records.py): run `python3 check_records.py`.
   This checks the square examples, a cubic scan through 36,000,000,

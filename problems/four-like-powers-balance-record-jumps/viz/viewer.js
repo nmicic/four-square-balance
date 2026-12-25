@@ -5,7 +5,8 @@ const fmt = x => x.toLocaleString("en-US");
 const power = (x,k) => BigInt(x)**BigInt(k);
 const total = (roots,k) => roots.reduce((s,x)=>s+power(x,k),0n);
 const names = {2:"Squares",3:"Cubes",4:"Fourth powers",5:"Fifth powers",6:"Sixth powers",
-  7:"Seventh powers",8:"Eighth powers"};
+  7:"Seventh powers",8:"Eighth powers",9:"Ninth powers",10:"Tenth powers",11:"Eleventh powers",
+  12:"Twelfth powers",16:"Sixteenth powers",18:"Eighteenth powers"};
 const powers=Object.keys(names).map(Number);
 const sup = Array.from({length:Math.max(...powers)+1},(_,i)=>String(i).replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]));
 const rootSum = (r,k) => r.map(x=>fmt(x)+sup[k]).join(" + ");
@@ -15,12 +16,15 @@ document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML=icon(el.data
 
 const square = RECORDS.square.map(([h,r])=>({h,r,n:Number(total(r,2))}));
 const cubic = [[112,349,412,7537],[43,43,154,7540]];
-const examples = {2:384,3:1,4:2185,5:209};
+const examples = {2:384,3:1,4:2185,5:3940};
 const jobs = [[7535,66907517,6823403],[7536,167021312,16941522],[7537,113848004,11573103],
               [7538,96762124,9845277],[7539,174343458,17680067],[7540,3811277,401186]];
-const rootsThrough = {4:65535,5:16000,6:16000,7:16000,8:16000};
-for(const k of [6,7,8]) examples[k]=RECORDS[k].limit;
-let view = "records", p = 2, trail = true;
+const rootsThrough = {4:500000,5:2760000};
+for (const k of powers.filter(k=>k>=6)) {
+  examples[k]=RECORDS[k].limit;
+  rootsThrough[k]=RECORDS[k].rootLimit;
+}
+let view = "records", p = 2, bandIndex = 0, witnessType = "witness", trail = true;
 let shapeMode = "proportions", mirrors = true;
 const selection = {}, shapes = {};
 const openBtn = (id,label,cls="link")=>`<button class="${cls}" data-open="${id}" aria-haspopup="dialog">${label}</button>`;
@@ -49,7 +53,7 @@ function firstRoot(h,k) {
 }
 function atHeight(h,k) {
   const d=firstRoot(h,k), u=RECORDS[k].offsets[h]||0;
-  const r=u===16 ? [0,0,2,d] : [+(u===3),+(u>=2),+(u>=1),d];
+  const r=u===18 ? [1,1,2,d] : u===16 ? [0,0,2,d] : [+(u===3),+(u>=2),+(u>=1),d];
   return {d,h,r,u};
 }
 function describe(r,k,kind) {
@@ -58,8 +62,9 @@ function describe(r,k,kind) {
 }
 function current() {
   if(view==="bands") {
-    const c=describe(blockedExample.witness.roots,4,"First location");
-    if (c.h!==blockedExample.h) throw Error("Incorrect quartic witness");
+    const b=BANDS[bandIndex];
+    const c=describe(b[witnessType].roots,4,isFirst(b)?"First location":"Working example");
+    if (c.h!==b.h) throw Error("Incorrect quartic witness");
     return c;
   }
   if(view==="shapes") {
@@ -87,9 +92,9 @@ function calculation(c=current()) {
     ${pure?`<div class="pure num">${rootSum(r,k)}</div>`:`<div class="addends" aria-label="Add the four powers">
       ${r.map((x,i)=>`<div class="term"><span class="factor">${fmt(x)}${sup[k]}</span>
         <span class="track" aria-hidden="true" title="Length compares the four powers"><i style="width:${100*(x/d)**k}%"></i></span>
-        <span class="value">${i?"+ ":""}${fmt(power(x,k))}</span></div>`).join("")}
+        <span class="value">${i?"+ ":""}${fmt(power(x,k)).replaceAll(",",",<wbr>")}</span></div>`).join("")}
     </div>`}
-    <div class="lineitem sum"><span>Sum <b>n</b>${long?" · "+String(n).length+" digits":""}</span><strong>${long?fmt(n).replaceAll(",",",<wbr>"):fmt(n)}</strong></div>
+    <div class="lineitem sum"><span>Sum <b>n</b>${long?" · "+String(n).length+" digits":""}</span><strong>${fmt(n).replaceAll(",",",<wbr>")}</strong></div>
     <div class="lineitem"><span>Smallest possible maximum <b>M</b></span><strong class="cyan">${fmt(d)}</strong></div>
     <div class="lineitem"><span>Equal-share lower bound <b>L</b></span><strong>${fmt(m)}</strong></div>
     <div class="equation"><span>Gap <b>M − L</b></span><span class="formula">${fmt(d)} − ${fmt(m)} = <b>${fmt(h)}</b></span></div>
@@ -151,53 +156,64 @@ function jumpNote() {
     <p>Every earlier candidate in the six possible ranges had a way to use smaller roots. ${openBtn("cubes","See all six checks")}</p></div></div>`;
 }
 function delayNote({d,h,u}) {
-  const samples=p===4?[0,310,1344,2185,19194]:p===5?[0,209,3696,3874]:[0,1,RECORDS[p].limit];
+  const samples=p===4?[0,310,1344,2185,126730,146446]:p===5?[0,209,3940,5264]:
+    p===12?[0,1,1091012,RECORDS[p].limit]:[0,1,RECORDS[p].limit];
   const label=h?`The earliest possible input is <b>${fmt(d)}${sup[p]}</b>.`:"The first positive input is 1. Its gap is zero.";
   return `<section class="note"><div class="callout"><h2>${names[p]} · ${u?"delayed by "+u:"height "+fmt(h)}</h2>
     <p>${label} ${u?`Smaller roots also make that sum. Adding ${u} gives the first input with gap ${fmt(h)}. ${openBtn("delay","See why")}`:h?"This power already gives the required gap.":""}
 </p></div>
     <div><h3>Explore heights</h3><div class="samples">${samples.map(x=>inputBtn(x,fmt(x))).join("")}${openBtn("threshold","Why this root?")}</div></div></section>
-    <div class="section row"><p>${p===4?`In the first 19,194 positive records, 296 arrive late. ${openBtn("delays","Browse delays")} · <button class="link" data-view="bands">Blocked powers</button>`:
-      p===5?`The 26 delays here all need just +1. ${openBtn("delays","Browse delays")}`:
+    <div class="section row"><p>${p===4?`In the first 146,446 positive records, 3,615 arrive late. ${openBtn("delays","Browse delays")} · <button class="link" data-view="bands">Blocked powers</button>`:
+      p===5?`The 35 delays here all need just +1. ${openBtn("delays","Browse delays")}`:
+      RECORDS[p].lattice?`No delays through root ${fmt(rootsThrough[p])}. ${openBtn("proof"+p,"See the lattice and remainder checks")}`:
       `No delays in this checked range. A failure at a pure power would challenge the ${ref("lps","Lander–Parkin–Selfridge conjecture")}.`}</p>
     ${openBtn("proof"+p,"Evidence and sources")}</div>`;
 }
 
-// Scale the three published identities to the consecutive eligible roots.
-const blockedExample={
-  h:98945,
-  blockers:[
-    [16891,20,412,10850,11015,15160],
-    [353,957,30,120,272,315],
-    [168911,2,7320,32427,133050,149500]
-  ].map(([base,scale,...r])=>({d:base*scale,scale,roots:r.map(x=>x*scale)})),
-  witness:{d:337820,roots:[0,0,1,337820]}
-};
-
-function bandsView() {
-  const {h,blockers,witness:w}=blockedExample;
-  return `<div class="title"><h1>Blocked fourth powers</h1>${ref("infinite","Read the published example ↗")}</div>
-    <p class="intro">The gap has an upper bound of ${fmt(h)} for three consecutive roots. All three fourth powers are blocked. What happens if we add 1?</p>
-    <div class="board bandboard">
-      <section class="plot bandplot">
-        <div class="row"><h2>Height <span class="gold">${fmt(h)}</span></h2>${openBtn("interval","Why these three roots?")}</div>
-        <p>Each power in red is <b>blocked</b>. Four smaller roots give the same total. Select an equation to see the multiplication.</p>
-        <div class="identities">${blockers.map((x,i)=>`<button data-open="block${i}" aria-label="Show calculation for ${x.d} to the fourth power">
-          <span class="red">${fmt(x.d)}⁴</span><span class="equals">=</span><span>${rootSum(x.roots,4)}</span>${icon("ChevronRight")}</button>`).join("")}</div>
-        <div class="success">
-          <div class="row"><h3 class="green">Adding 1 gives the first location</h3>${openBtn("offset","Check the addition")}</div>
-          <div class="num">${fmt(w.d)}⁴ + 1 <span>= ${fmt(total(w.roots,4))}</span></div>
-          <p>No earlier sum can reach this height. ${openBtn("reduction","Check smaller roots")}</p>
-        </div>
-      </section>${calculation()}
-    </div>
-    <div class="context"><span>One exact first location · ${ref("first","Published verification ↗")}</span>
-      ${openBtn("infinite","Why infinitely many groups?")}${openBtn("proof4","Fourth-power evidence")}</div>
-    <section class="section note">
-      <div><h3>Why the record survives</h3><p>Blocking a fourth power rules out one sum. The very next integer still reaches the required gap before any larger gap is possible.</p></div>
-      <div><h3>What if adding 1 fails too?</h3><p>At height 2,185, we have to add 16. <button class="link" data-power="4" data-input="2185">Explore the delayed record</button></p></div>
-    </section>`;
+function isFirst(b) {
+  return b.h===98945 && witnessType==="witness";
 }
+function reduced(w) {
+  let scale=1;
+  for (const q of [2,5]) while (w.roots.every(x=>x%(scale*q)===0)) scale*=q;
+  const delta=total(w.roots.slice(0,3).map(x=>x/scale),4);
+  return {scale,core:w.d/scale,delta};
+}
+function bandsView() {
+  const options=BANDS.map(({h},i)=>[i,`${i+1} of ${BANDS.length}  ·  h = ${fmt(h)}`]);
+  return `<div class="title"><h1>Blocked fourth powers</h1>
+    ${pager(pick(options,bandIndex,"Blocked interval"),bandIndex===0,bandIndex===BANDS.length-1)}</div>
+    <div class="row mapIntro"><p>Pick a group of consecutive roots. Each group has a different target gap.</p>
+    <span class="label">142 triples · Four roots: ${BANDS.map((b,i)=>b.blockers.length===4?`<button class="link gold" data-index="${i}">#${i+1}</button>`:"").join(" ")}</span></div>
+    <div class="bandmap" role="group" aria-label="Intervals, use the arrow keys to move">
+      ${BANDS.map((b,i)=>`<button data-index="${i}" title="Height ${fmt(b.h)} · ${b.blockers.length} roots" aria-label="Interval ${i+1}, height ${b.h}" tabindex="${i===bandIndex?0:-1}" aria-pressed="${i===bandIndex}" class="${b.blockers.length===4?"quad":""}">${i+1}</button>`).join("")}</div>
+    <div class="board bandboard">${bandBoard()}</div>
+    <div class="context"><span>146 bands through root 20,000,000</span>
+      <button class="link" data-view="splits">Split a fourth power</button>
+      ${openBtn("proof4","How were they found?")}${openBtn("infinite","Why infinitely many?")}
+      ${ref("offsets","General offsets ↗")}${ref("pairs","Two-root offsets ↗")}</div>`;
+}
+function bandBoard() {
+  const b=BANDS[bandIndex], w=b[witnessType];
+  const exact=isFirst(b), offset=total(w.roots.slice(0,3),4);
+  return `<section class="plot bandplot">
+    <div class="row"><h2>Height <span class="gold">${fmt(b.h)}</span></h2>${openBtn("interval",`Why these ${b.blockers.length} roots?`)}</div>
+    <p>Each power in red is <b>blocked</b>. Four smaller roots give the same total. Select an equation to see the multiplication.</p>
+    <div class="identities">${b.blockers.map((x,i)=>`<button data-open="block${i}" aria-label="Show calculation for ${x.d} to the fourth power">
+      <span class="red">${fmt(x.d)}⁴</span><span class="equals">=</span><span>${rootSum(x.roots,4)}</span>${icon("ChevronRight")}</button>`).join("")}</div>
+    <div class="success">
+      <div class="switch witnesses" role="group" aria-label="Witness table">
+        <button data-witness="witness" aria-pressed="${witnessType==="witness"}">General offset</button>
+        <button data-witness="pair" aria-pressed="${witnessType==="pair"}">Two-root offset</button>
+      </div>
+      <div class="row"><h3 class="green">${exact?"Adding 1 gives the first location":"An addition that works"}</h3>
+        ${openBtn("offset","Check the addition")}</div>
+      <div class="num">${fmt(w.d)}⁴ + ${fmt(offset)} <span>= ${fmt(total(w.roots,4))}</span></div>
+      <p>${exact?"No earlier sum can reach this height.":b.h===98945?"The general offset +1 reaches this height earlier.":"This witness need not be the first location."} ${openBtn("reduction","Check smaller roots")}</p>
+    </div>
+  </section>${calculation()}`;
+}
+
 
 // Enumerate in increasing order of the largest root, then the next-largest.
 // Once the 512th sum is below (d+1)^p, a new root cannot change this prefix.
@@ -271,25 +287,28 @@ function selectShape(i) {
 }
 function evidenceView() {
   const data=[
-    [2,"Inputs below 10⁹","4 → 6","5 skipped"],
-    [3,"Two consecutive records","2,788 → 2,790","2,789 skipped"],
-    ...powers.filter(k=>k>=4).map(k=>[k,"Roots through "+fmt(rootsThrough[k]),"0 to "+fmt(RECORDS[k].limit),
-      Object.keys(RECORDS[k].offsets).length+" delayed"])
+    [2,"Inputs below 10⁹","4 → 6","5 skipped","Square records"],
+    [3,"Two cutoffs","2,788 → 2,790","2,789 skipped","Cubic verifier"],
+    [4,"20,000,000",fmt(RECORDS[4].limit),"5,857,864","Catalog + offsets"],
+    [5,"2,760,000","5,264","668,311","Uses Braun’s tables"],
+    ...powers.filter(k=>k>=6).map(k=>[k,fmt(rootsThrough[k]),fmt(RECORDS[k].limit),fmt(RECORDS[k].limit),
+      RECORDS[k].lattice?"Lattice + remainder":k===8?"Scan + replay":k===10?"Residue check":"Exact scan"])
   ];
-  return `<div class="title"><h1>What do the published checks show?</h1>${openBtn("sources","Sources and code "+icon("ArrowRight"),"action")}</div>
-    <p class="intro">This viewer covers the results published in ${ref("finite","version 1.0.0")}. See the ${ref("latest","current research note")} for updates.</p>
-    <div class="tablewrap"><table><thead><tr><th>Exponent</th><th>Range</th><th>Record heights</th><th>Skips or delays</th><th>Details</th></tr></thead>
-    <tbody>${data.map(([k,range,heights,result])=>`<tr>
+  return `<div class="title"><h1>How far have we checked?</h1>${openBtn("sources","Sources and code "+icon("ArrowRight"),"action")}</div>
+    <p class="intro">An exact location tells us where a height first appears. One example early enough can also show that a height was reached in order.</p>
+    <div class="tablewrap"><table><thead><tr><th>Exponent</th><th>Root limit or scope</th><th>Exact through / jump</th><th>No skip through / exception</th><th>Basis</th><th>Details</th></tr></thead>
+    <tbody>${data.map(([k,limit,exact,coverage,basis])=>`<tr>
       <td><button data-power="${k}">${k} · ${names[k]}</button></td>
-      <td>${range}</td><td>${heights}</td><td class="${k<4?"red":k<6?"gold":"green"}">${result}</td>
+      <td>${limit}</td>
+      <td><span>${exact}${k===4?`<small>Roots up to ${fmt(rootsThrough[4])}</small>`:""}</span></td>
+      <td class="${k<4?"red":k<=5?"gold":"green"}"><span>${coverage}${k===4?`<small>Roots up to ${limit}</small>`:""}</span></td>
+      <td>${basis}</td>
       <td>${openBtn("proof"+k,"Show work")}</td></tr>`).join("")}</tbody></table></div>
-    <p>A <b>skip</b> means the record jumps over a height. A <b>delay</b> means the height still sets a record, but later than the first possible sum. No skips occurred in the checked ranges for powers 4 through 8.</p>
-    <section class="section note">
-      <div><h3>One exact example beyond the table</h3><p>For fourth powers, the first sum at height 98,945 is 337,820⁴ + 1. This separate check covers one height. <button class="link" data-view="bands">See the three blocked powers</button></p></div>
-      <div><h3>A larger fourth-power search</h3><p>The ${ref("finite","note")} reports examples through height 1,171,572 using roots through 4,000,000. Independent searches confirmed coverage through 351,471. ${openBtn("proof4","What does coverage mean?")}</p></div>
-      <div><h3>Sixth powers and above</h3><p>One positive power equal to at most four smaller ones gives at most five terms. For exponents of six or more, this would contradict the ${ref("lps","Lander–Parkin–Selfridge conjecture")}. That argument is conditional.</p></div>
-      <div><h3>Every gap occurs. In what order?</h3><p>The ${ref("occurrence","infinite occurrence argument")} shows that every gap occurs infinitely often. Whether a larger one can appear first remains open for powers 4 and up. ${openBtn("guide","See a simple example")}</p></div>
-    </section>`;
+    <p>The larger fourth- and fifth-power ranges assume complete source lists and correct smaller-root searches. No result is implied for powers 13–15 or 17. ${ref("research","Latest P-0088 research ↗")}</p>
+    <section class="section note"><div><h3>Fourth powers</h3><p>5,619,795 heights start at the first power. For 237,923 a later power works. The other <button class="link" data-view="bands">146 bands</button> need a nonzero offset. These are finite checks.</p></div>
+    <div><h3>Fifth powers</h3><p>${ref("braun","Braun’s nonnegative search")} covers roots through 2,760,000. For 4,607 heights, the first location is bounded but not yet pinpointed. ${openBtn("proof5","See the count")}</p></div>
+    <div><h3>Sixth powers and above</h3><p>One positive power equal to at most four smaller ones gives at most five terms. For exponents of six or more, this would contradict the ${ref("lps","Lander–Parkin–Selfridge conjecture")}. That argument is conditional.</p></div>
+    <div><h3>Every gap occurs. In what order?</h3><p>The ${ref("occurrence","infinite occurrence argument")} shows that every gap occurs infinitely often. The question is whether a larger one can appear first. ${openBtn("guide","See a simple example")}</p></div></section>`;
 }
 
 const svgText=(x,y,s,cls="",align="middle")=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${align}">${s}</text>`;
@@ -403,9 +422,9 @@ function chart() {
 }
 
 function announce() {
-  if(view==="evidence") return;
+  if(view==="arrivals" || view==="splits" || view==="evidence") return;
   const c=current();
-  document.querySelector("#announce").textContent=`${names[c.k]}, gap ${fmt(c.h)}. Largest root ${fmt(c.d)}, lower bound ${fmt(c.m)}.`;
+  document.querySelector("#announce").textContent=`${view==="bands"?"Interval "+(bandIndex+1)+". ":""}${names[c.k]}, gap ${fmt(c.h)}. Largest root ${fmt(c.d)}, lower bound ${fmt(c.m)}.`;
 }
 function tableLabels(root) {
   for(const table of root.querySelectorAll("table")) {
@@ -415,12 +434,16 @@ function tableLabels(root) {
   }
 }
 function render() {
-  for(const btn of document.querySelectorAll("nav button")) btn.setAttribute("aria-current",view===btn.dataset.view?"page":"false");
+  arrivals.pause();
+  const tab=view==="splits"?"bands":view;
+  for(const btn of document.querySelectorAll("nav button")) btn.setAttribute("aria-current",tab===btn.dataset.view?"page":"false");
   const old=document.activeElement;
   const selector=old.id?"#"+old.id:["power","move","input","open","mode"].map(k=>old.dataset[k]!==undefined?`[data-${k}="${old.dataset[k]}"]`:"").find(Boolean);
-  main.innerHTML=({records:recordView,bands:bandsView,shapes:shapesView,evidence:evidenceView})[view]();
+  main.innerHTML=({records:recordView,arrivals:arrivals.view,bands:bandsView,splits:splitsView,shapes:shapesView,evidence:evidenceView})[view]();
+  if(view==="arrivals") arrivals.mount();
   tableLabels(main);
-  document.title=`Four like powers · ${document.querySelector("nav [aria-current=page]").textContent}`;
+  if(view==="bands" && bandIndex) selectBand(bandIndex);
+  document.title=`Four like powers · ${view==="splits"?"Split a fourth power":document.querySelector("nav [aria-current=page]").textContent}`;
   chart();
   drawShapes();
   if(selector && !old.isConnected) {
@@ -429,7 +452,26 @@ function render() {
   }
   announce();
 }
+// Keep the interval selector, keyboard focus and the user's scroll position intact.
+function selectBand(i,focus=false) {
+  if(!BANDS[i]) return;
+  bandIndex=i;
+  const buttons=main.querySelectorAll(".bandmap button");
+  buttons.forEach((b,j)=>{
+    b.setAttribute("aria-pressed",j===i?"true":"false");
+    b.tabIndex=j===i?0:-1;
+  });
+  document.getElementById("choice").value=i;
+  main.querySelectorAll("[data-move]").forEach(b=>b.disabled=!BANDS[i+Number(b.dataset.move)]);
+  main.querySelector(".bandboard").innerHTML=bandBoard();
+  const map=buttons[i].parentNode;
+  const top=buttons[i].getBoundingClientRect().top-map.getBoundingClientRect().top;
+  if(top<0 || top+buttons[i].offsetHeight>map.clientHeight) map.scrollTop+=top;
+  if(focus) buttons[i].focus({preventScroll:true});
+  announce();
+}
 function move(step) {
+  if(view==="bands") return selectBand(bandIndex+step);
   if(view==="shapes") return selectShape(selection[p]+step);
   if(p===2) {
     const entries=[...square.map(r=>r.n),480].sort((a,b)=>a-b);
@@ -460,6 +502,18 @@ document.addEventListener("click",event=>{
     else if(view!=="shapes") view="records";
   }
   else if(d.input!==undefined) examples[p]=Number(d.input);
+  else if(d.witness) {
+    witnessType=d.witness;
+    selectBand(bandIndex);
+    main.querySelector(`[data-witness="${witnessType}"]`).focus({preventScroll:true});
+    return;
+  }
+  else if(d.index!==undefined) {
+    if(view==="bands") return selectBand(Number(d.index),true);
+    view="bands";
+    witnessType="witness";
+    bandIndex=Number(d.index);
+  }
   else if(d.shape!==undefined) return selectShape(Number(d.shape));
   else if(d.move) return move(Number(d.move));
   else return;
@@ -469,6 +523,7 @@ document.addEventListener("click",event=>{
 main.addEventListener("change",event=>{
   const el=event.target;
   if(el.id==="choice") {
+    if(view==="bands") return selectBand(Number(el.value));
     examples[p]=Number(el.value);
   } else if(el.id==="mirrors") {
     mirrors=el.checked;
@@ -493,6 +548,10 @@ main.addEventListener("keydown",event=>{
   if(event.target.matches(".mark") && ["Enter"," "].includes(event.key)) {
     event.preventDefault();
     event.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+  } else if(event.target.closest(".bandmap")) {
+    const cols=getComputedStyle(event.target.closest(".bandmap")).gridTemplateColumns.split(" ").length;
+    const index={ArrowLeft:bandIndex-1,ArrowRight:bandIndex+1,ArrowUp:bandIndex-cols,ArrowDown:bandIndex+cols,Home:0,End:BANDS.length-1}[event.key];
+    if(index!==undefined) {event.preventDefault();selectBand(index,true);}
   } else if(event.key==="Enter" && event.target.type==="number") event.target.blur();
 });
 work.addEventListener("click",event=>{
@@ -502,5 +561,15 @@ work.addEventListener("click",event=>{
   }
 });
 window.addEventListener("resize",()=>{chart();drawShapes();});
+// Direct links in the offline guide. The plain file still opens Record jumps.
+function openSection() {
+  const section=location.hash==="#evidence"?"evidence":location.hash==="#blocked-powers"?"bands":location.hash==="#first-arrivals"?"arrivals":location.hash==="#split-a-fourth-power"?"splits":null;
+  if(section) {
+    if(work.open) work.close();
+    view=section;
+  }
+}
+window.addEventListener("hashchange",()=>{openSection();render()});
+openSection();
 render();
 

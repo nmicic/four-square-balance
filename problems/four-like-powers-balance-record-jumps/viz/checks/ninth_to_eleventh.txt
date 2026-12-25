@@ -1,0 +1,3 @@
+p=9 root_limit=16000 last_height=2284 last_root=16000 cap=13716 delays=0
+p=10 root_limit=16000 last_height=2071 last_root=15999 cap=13928 delays=0
+p=11 root_limit=16000 last_height=1894 last_root=15996 cap=14102 delays=0

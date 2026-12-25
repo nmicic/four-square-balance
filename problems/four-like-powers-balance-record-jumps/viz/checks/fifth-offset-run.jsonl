@@ -1,0 +1,11 @@
+{"kind":"positive-control","d":2615,"u":1,"T":"122280854808884376","m":349525,"checked":5371,"pairs":1245043,"hits":3,"maxSize":5107,"solution":[645,1523,1722,2506]}
+{"kind":"positive-control","d":16272,"u":0,"T":"1140787300558288453632","m":349525,"checked":6272,"pairs":50816832,"hits":3,"maxSize":208073,"solution":[3051,9492,12430,15029]}
+{"kind":"verified-offset","height":3940,"d":16272,"u":1,"T":"1140787300558288453633","m":349525,"checked":4200,"pairs":41590081,"hits":0,"maxSize":208073,"solution":null}
+{"kind":"verified-offset","height":4184,"d":17280,"u":1,"T":"1540702157458636800001","m":349525,"checked":5940,"pairs":57879243,"hits":0,"maxSize":235032,"solution":null}
+{"kind":"verified-offset","height":4219,"d":17424,"u":1,"T":"1605976966052654874625","m":349525,"checked":9438,"pairs":72817766,"hits":0,"maxSize":239025,"solution":null}
+{"kind":"verified-offset","height":4463,"d":18432,"u":1,"T":"2127464435172803346433","m":349525,"checked":9240,"pairs":94499713,"hits":0,"maxSize":267518,"solution":null}
+{"kind":"verified-offset","height":4498,"d":18576,"u":1,"T":"2211877200143896805377","m":349525,"checked":4725,"pairs":56856054,"hits":0,"maxSize":271706,"solution":null}
+{"kind":"verified-offset","height":4707,"d":19440,"u":1,"T":"2776395315422822400001","m":349525,"checked":3564,"pairs":52030844,"hits":0,"maxSize":297522,"solution":null}
+{"kind":"verified-offset","height":4742,"d":19584,"u":1,"T":"2880759497195387879425","m":349525,"checked":10004,"pairs":113215642,"hits":0,"maxSize":301927,"solution":null}
+{"kind":"verified-offset","height":4986,"d":20592,"u":1,"T":"3702479373965938655233","m":349525,"checked":4752,"pairs":58062888,"hits":0,"maxSize":333701,"solution":null}
+{"kind":"verified-offset","height":5021,"d":20736,"u":1,"T":"3833759992447475122177","m":349525,"checked":3465,"pairs":59982273,"hits":0,"maxSize":338439,"solution":null}

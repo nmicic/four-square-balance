@@ -1,5 +1,8 @@
 # Reproducing the higher-power record checks
 
+These are the original checks. For the extended fourth-power search see
+[P-0088: latest results, witness tables and replay commands](https://github.com/nmicic/quartic-414-search/tree/main/p0088).
+
 Run these commands from this directory using Clang or GCC with C++17 and
 unsigned 128-bit integer support. Run the jobs one at a time. Each writes
 a CSV to standard output and reports smaller-root witnesses and progress

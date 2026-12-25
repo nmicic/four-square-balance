@@ -1,0 +1,100 @@
+/* Keep all five destinations in reach without horizontal scrolling. */
+@media(max-width:1130px){nav button .icon{display:none}.bar,nav{gap:12px}}
+@media(max-width:982px) and (min-width:901px){.brand svg,.guide span,.source .icon{display:none}nav button{font-size:13px}}
+@media(max-width:785px){nav button .icon{display:none}}
+@media(max-width:510px){nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}nav button{white-space:normal;line-height:1.13;height:47px;font-size:12px}}
+@media(max-width:365px){nav button{font-size:11px}}
+.arrivalBoard{grid-template-columns:60% 40%}
+#arrivals .title .inline{gap:10px}
+.arrivalBoard .switch{margin:0}
+.arrivalBoard .switch button{font:500 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;width:auto;padding:0 12px;height:29px;white-space:nowrap;flex:none}
+.arrivalKey,.arrivalKey span{display:flex;align-items:center}
+.arrivalKey{margin-top:10px;gap:4px 17px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.arrivalKey span{gap:7px}
+.arrivalKey i{display:block;width:11px;height:11px}
+.arrivalKey .hollow{border-radius:50%;border:2px solid #cad6dc}
+.arrivalKey .diamond{background:var(--gold);transform:rotate(45deg);width:10px;height:10px}
+.arrivalKey .triangle{background:var(--red);clip-path:polygon(0 0,100% 0,50% 100%);width:13px}
+.arrivalKey .late{background:var(--green);border-radius:50%}
+.arrivalKey b{font:600 19px/1 var(--mono)}
+#arrivalPlot{width:100%;margin:auto 0;overflow:visible}
+#arrivalPlot text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted);pointer-events:none;stroke:#12161a;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+#arrivalPlot .height{font:600 14px var(--mono);fill:var(--ink)}
+#arrivalPlot .nlabel,#arrivalPlot .edgeText{font:12px var(--mono);fill:#d7e1ea}
+#arrivalPlot .lane{stroke:#3a4651;stroke-width:1.4}
+#arrivalPlot .edge{stroke:#94a3b8;stroke-dasharray:3 4}
+#arrivalPlot .edgeText{fill:#fff}
+#arrivalPlot .overtake{stroke:var(--red);stroke-width:1.8;stroke-dasharray:4 3}
+#arrivalPlot .steps{stroke:var(--gold);stroke-width:2;fill:none}
+#arrivalPlot .cursor{stroke:var(--cyan);stroke-width:1.25;opacity:.68}
+#arrivalPlot .possible{fill:#12161a;stroke:#cad6dc;stroke-width:2}
+#arrivalPlot .record,#arrivalPlot .win{fill:var(--gold)}
+#arrivalPlot .actual{fill:var(--green)}
+#arrivalPlot .loss,#arrivalPlot .miss{fill:var(--red)}
+#arrivalPlot .failed{stroke:var(--red);stroke-width:2.5}
+#arrivalPlot [role=button]{outline:0;cursor:pointer}
+#arrivalPlot .target{fill:transparent;stroke-width:1.5}
+#arrivalPlot [aria-pressed=true] .target{stroke:var(--cyan);fill:#63d7e520}
+#arrivalPlot [role=button]:is(:focus-visible,:hover) .target{stroke:#fff}
+#arrivalCaption{font-size:13px;color:var(--dim);line-height:1.36;margin:4px 0 9px}
+.arrivalBoard .controls{gap:10px;padding-top:10px}
+#arrivalRestart{font-size:21px}
+#arrivalPlay{min-width:64px;background:#183338;color:var(--cyan);border-color:#326065;font-size:14px}
+#arrivalRange{flex:1;min-width:50px}
+#arrivalCount{font:13px var(--mono);color:var(--muted)}
+.arrivalStack{display:grid;grid-template-columns:minmax(0,1fr);flex:auto}
+.arrivalFrame:not(#arrivalReadout){visibility:hidden}
+.arrivalFrame{grid-area:1/1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:space-between}
+.arrivalFrame .row{gap:5px 10px}
+.arrivalFrame .row span{font-size:13px;font-weight:600}
+.arrivalFrame h2{font:600 clamp(14px,1.35vw,18px)/1.45 var(--mono)}
+.arrivalFrame p{font-size:14px;margin:6px 0;min-height:3em}
+.arrivalFrame mark{color:var(--cyan);background:#193840;border-radius:3px;padding:1px 3px}
+.arrivalFrame .equation{gap:8px;margin:8px 0 0;padding:9px 0}
+.arrivalFrame .lineitem{padding:3px 0}
+.arrivalSum,.arrivalInequality{font:14px/1.53 var(--mono)}
+.arrivalSum{border-block:1px solid var(--line);margin:2px 0 6px;padding:7px 0;color:var(--muted)}
+.arrivalSum div:first-child{color:var(--ink)}
+.arrivalInequality{font-size:13px;color:var(--muted);margin:3px 0}
+.arrivalDefinitions .context{margin-top:6px;gap:8px 15px}
+.arrivalDefinitions p{font-size:14px}
+.arrivalTable{margin:16px 0;overflow-wrap:anywhere}
+.arrivalTable th,.arrivalTable td:first-child,.arrivalTable td:last-child{white-space:nowrap}
+.arrivalSingle button{display:inline;white-space:normal;overflow-wrap:anywhere;text-align:left;font:14px var(--mono)}
+.arrivalTable td button{display:inline;white-space:normal;text-align:inherit;overflow-wrap:anywhere}
+.arrivalTable td{vertical-align:top}
+.arrivalTable td:last-child{font-family:inherit}
+@media(min-width:901px) and (max-width:1070px){
+  .arrivalBoard{grid-template-columns:56% 44%}
+  .arrivalKey{gap:5px 12px;font-size:12px}
+}
+@media(max-width:900px){
+  .arrivalBoard{grid-template-columns:minmax(0,1fr)}
+  .arrivalBoard .plot{gap:5px}
+  .arrivalKey{margin-top:2px}
+  .arrivalFrame h2{font-size:16px}
+}
+@media(max-width:640px){
+  #arrivals .title{gap:7px}
+  #arrivals .title .inline{width:100%}
+  #arrivalPreset{flex:1;min-width:0}
+  .arrivalKey{font-size:12px;gap:5px 13px}
+  #arrivalCaption{font-size:12px;margin:2px 0}
+  .arrivalBoard .controls{gap:6px}
+  .arrivalBoard .switch{flex:none}
+  .arrivalBoard .switch button{padding:0 8px;font-size:12px}
+  #arrivalPlot text{font-size:12px}
+  #arrivalPlot .height{font-size:12px}
+  #arrivalPlot .nlabel{font-size:11px}
+  .arrivalFrame .lineitem{font-size:13px}
+  .arrivalSum,.arrivalInequality{font-size:13px}
+}
+@media(max-width:420px){
+  #arrivals .title label{position:absolute;clip-path:inset(50%)}
+  .arrivalKey{display:grid;grid-template-columns:repeat(2,1fr)}
+  .arrivalBoard .row h2{font-size:15px}
+  .arrivalBoard .pager{gap:4px}
+  #arrivalPlay{min-width:47px}
+  #arrivalCount{font-size:12px}
+  .arrivalFrame h2{font-size:14px}
+}
