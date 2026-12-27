@@ -157,7 +157,9 @@ window.splitsView = (() => {
       <div id="splitStatus" class="sr" role="status"></div>
       <p class="splitCaution">The record question uses exactly four terms. Further splits preserve the sum but cannot tell us the smallest possible maximum or whether a record was delayed or skipped.</p>
       <div class="context"><button class="link" data-view="bands">← Blocked powers</button>
-        <a href="https://github.com/nmicic/quartic-414-search/tree/v1.0.0/research/catalog-nesting" target="_blank" rel="noopener">Positive fourth-power nesting study ↗</a></div>
+        ${ref("powerSplits","Power splits viewer ↗")}
+        ${ref("symbolic","Symbolic families ↗")}
+        ${ref("nesting","Nesting study ↗")}</div>
     </section>`;
   };
 })();

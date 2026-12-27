@@ -3,7 +3,7 @@
 This repository documents the **gap-record locations** for the
 canonical four-square balance gap, published as OEIS [A396760](https://oeis.org/A396760).
 
-[Open the interactive visualization](https://nmicic.github.io/four-square-balance/viz/index.html) · [Cite this release](#citation)
+**Interactive viewers:** [Four-square records](https://nmicic.github.io/four-square-balance/viz/index.html) · [Power balance](https://nmicic.github.io/four-square-balance/viz/power-balance/index.html) · [P-0088 record jumps](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html) · [All visualizations](#visualizations)
 
 For each positive integer n, write
 
@@ -87,15 +87,14 @@ Run the PARI/GP record self-test:
 
     gp -q src/records.gp
 
-## Visualization
+## Visualizations
 
-`viz/index.html` visualizes the canonical four-square shapes in Helmert
-shape-space, colored by balance gap, with the verified gap-record rays
-highlighted:
+- **Four squares:** [Gap-record rays](https://nmicic.github.io/four-square-balance/viz/index.html) shows the canonical shapes colored by gap. [Shells, cone and multishell](https://nmicic.github.io/four-square-balance/viz/fsq4d.html) uses a precomputed sample.
+- **Four like powers:** [Power-balance overview](https://nmicic.github.io/four-square-balance/viz/power-balance/index.html) · [Compare exponents 2 to 7](https://nmicic.github.io/four-square-balance/viz/power-balance/balance.html) · [Follow the trajectories](https://nmicic.github.io/four-square-balance/viz/power-balance/shape.html).
+- **P-0088:** [Record jumps](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html) · [First arrivals](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html#first-arrivals) · [146 blocked bands](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html#blocked-powers) · [Evidence by exponent](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html#evidence).
+- **Related quartic research:** [Power splits](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html) · [Symbolic families](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html#families) · [Current 20M results and verification code](https://github.com/nmicic/quartic-414-search/tree/main/p0088). Nested decompositions preserve the sum but do not settle the four-term record question.
 
-[https://nmicic.github.io/four-square-balance/viz/index.html](https://nmicic.github.io/four-square-balance/viz/index.html)
-
-See `viz/README.md`.
+[Viewer notes](https://github.com/nmicic/four-square-balance/blob/main/viz/README.md) · [Cite this release](#citation)
 
 ## Related Power-Balance Sequences
 
@@ -142,9 +141,9 @@ higher-power member. Only the p = 2 sequence is in the OEIS.
 
 ## Citation
 
-Mićić, Nenad (2026). *Four-square balance records and an open question on record jumps for four like powers (four-square-balance)*. Version 1.0.0. <https://github.com/nmicic/four-square-balance> · [DOI](https://doi.org/10.5281/zenodo.25310434) · [All versions](https://doi.org/10.5281/zenodo.25310433)
+Mićić, Nenad (2026). *Four-square balance records and an open question on record jumps for four like powers (four-square-balance)*. [Version 1.1.0](https://github.com/nmicic/four-square-balance/releases/tag/v1.1.0) · [All versions](https://doi.org/10.5281/zenodo.25310433)
 
-The same release contains the December 17 problem note. To cite that question specifically, identify the note by its title, *Record heights for sums of four like powers*, and cite this software version. [Problem note](problems/four-like-powers-balance-record-jumps/README.md) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
+For *Record heights for sums of four like powers*, distinguish the [original December 17 note (v1.0.0)](https://doi.org/10.5281/zenodo.25310434) from the [current problem note](problems/four-like-powers-balance-record-jumps/README.md). [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
 ## License
 

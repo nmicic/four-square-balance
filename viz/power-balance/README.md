@@ -1,5 +1,7 @@
 # Power-Balance Visualization (p = 2..7)
 
+[Overview](https://nmicic.github.io/four-square-balance/viz/power-balance/index.html) · [Family viewer](https://nmicic.github.io/four-square-balance/viz/power-balance/balance.html) · [Trajectories](https://nmicic.github.io/four-square-balance/viz/power-balance/shape.html) · [P-0088 record jumps](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html)
+
 Two WebGL viewers that generalize the balance-gap construction of
 [A396760](https://oeis.org/A396760) from squares (p = 2) to sums of four p-th
 powers, p = 2..7. The p = 2 case is the active sequence of this repository; the
@@ -27,8 +29,8 @@ of g over the representable N form the sequence family shown here.
   consecutive numbers join into a wandering line that hovers near the golden
   pole and is yanked toward the corner at the records. The ×2^p control scales the current number: the doubled parts always
   represent the scaled number, but the most-balanced shape usually changes —
-  at p = 2 it is known to survive only along the record families
-  (96·4^m, 224·4^m, 2816·4^m).
+  at p = 2 the canonical tuple doubles for every even input,
+  including the three record families (96·4^m, 224·4^m, 2816·4^m).
 
 ## Notes
 

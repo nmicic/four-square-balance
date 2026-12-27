@@ -10,6 +10,8 @@ of the balance gap for four nonnegative $p$-th powers always increase by one?
 [Left to Solve P-0088](https://lefttosolve.com/p/do-balance-gap-records-for-four-p-th-powers-always-increase-p-0088) · [Original note](https://doi.org/10.5281/zenodo.25310434)
 
 **Latest P-0088 research (p = 4):** [results, tables and verification code](https://github.com/nmicic/quartic-414-search/tree/main/p0088) · [Raw Markdown](https://raw.githubusercontent.com/nmicic/quartic-414-search/main/p0088/README.md).
+
+**Related visualizations:** [Split a fourth power](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html#split-a-fourth-power) · [Full catalog viewer](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html) · [Symbolic families](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html#families). Further splitting preserves the sum but changes the number of terms.
 The [20M summary below](#fourth-powers-through-root-20000000) uses the archived v1.0.0 data.
 
 The original question allowed $p=3$. The [cubic counterexample](cubic-counterexample/README.md)
@@ -217,7 +219,7 @@ is bounded but not determined. No coverage is implied for exponents
 
 ## Fourth powers through root 20,000,000
 
-The [quartic search](https://github.com/nmicic/quartic-414-search/tree/v1.0.0/p0088)
+The [quartic search](https://github.com/nmicic/quartic-414-search/tree/main/p0088)
 found **no skipped height from 1 through 5,857,864** for $p=4$.
 This finite result depends on the coverage of the positive and zero-root
 tables and on the smaller-root searches. The general question remains open.
@@ -247,7 +249,7 @@ At $d=432684$ the earlier possible offsets $0,1,2,3,16,17$ are all
 blocked; $18=1^4+1^4+2^4$ is the first that works. This prefix is part
 of the larger count above.
 
-Blocking can persist: [two constructions](https://github.com/nmicic/quartic-414-search/blob/v1.0.0/p0088/CONSECUTIVE.md)
+Blocking can persist: [two constructions](https://github.com/nmicic/quartic-414-search/blob/main/p0088/CONSECUTIVE.md)
 give infinitely many runs of 3,529 heights with all pure powers blocked,
 and separately runs of 28 heights where even a single auxiliary fourth
 power cannot suffice. Neither rules out offsets with two or three roots.
@@ -255,8 +257,8 @@ power cannot suffice. Neither rules out offsets with two or three roots.
 ## Reproduction
 
 - [Methods and checksums](checks/README.md) for the original scans.
-- [20M catalog, witness tables and replay instructions](https://github.com/nmicic/quartic-414-search/tree/v1.0.0/p0088#reproduce)
-  ([archived release](https://doi.org/10.5281/zenodo.25642429)). Checking
+- [20M catalog, witness tables and replay instructions](https://github.com/nmicic/quartic-414-search/tree/main/p0088#reproduce)
+  ([original data release](https://doi.org/10.5281/zenodo.25642429) · [v1.1.0 with the nesting viewer](https://doi.org/10.5281/zenodo.25676826)). Checking
   the sums alone does not exclude smaller-root representations.
 - [Visualization data and checks](viz/README.md).
 - [Cubic counterexample](cubic-counterexample/README.md) with its own verifier.

@@ -1,5 +1,7 @@
 # Visualization
 
+[Live gap-record rays](https://nmicic.github.io/four-square-balance/viz/index.html) · [Shells, cone and multishell](https://nmicic.github.io/four-square-balance/viz/fsq4d.html) · [Power balance](https://nmicic.github.io/four-square-balance/viz/power-balance/index.html) · [P-0088 record jumps](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html)
+
 Both pages show the same object — the canonical four-square decomposition and the
 gap-record rays — in the **Helmert shape 3-space**. For every n, the most-balanced
 representation
@@ -59,11 +61,12 @@ shape space but differ in how they get their points and what they depend on.
 
 ## The four-square doubling twist
 
-The most balanced four squares do **not** scale cleanly under ×4 for most n: e.g.
-`4 = 1^2+1^2+1^2+1^2` is more balanced than `(2,0,0,0)`. Clean doubling survives
-only along the verified **record families** `96*4^m`, `224*4^m`, `2816*4^m`.
-That is why the records form straight rays in shape space while the surrounding
-cloud does not.
+The canonical decomposition does **not** always double under ×4: e.g.
+`4 = 1^2+1^2+1^2+1^2` is more balanced than `(2,0,0,0)`. For every even
+n, all four roots representing 4n must be even, so the canonical tuple
+doubles. This explains the rays of the three record families. Rounding
+the lower bound gives either `2*g(n)` or `2*g(n)+1` for the new gap.
+See the [doubling argument](../extra-observations/EXTRA_OBSERVATIONS.md).
 
 ## Files
 

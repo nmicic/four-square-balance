@@ -26,8 +26,9 @@ as a record, even if it occurs later.
 - **Split a fourth power:** each substitution adds three terms, so a
   longer decomposition does not certify anything about four-term records.
   The six examples in [arrival-data.js](arrival-data.js) are selected
-  branches, not a census. One includes a zero; the [nesting study](https://github.com/nmicic/quartic-414-search/tree/v1.0.0/research/catalog-nesting)
-  counts positive splits only.
+  branches, not a census. One includes a zero; the [nesting study](https://github.com/nmicic/quartic-414-search/tree/main/research/catalog-nesting)
+  counts positive splits only. Explore the [full viewer](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html) and
+  [symbolic families](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html#families) in the companion project.
 - **Root shapes:** the first 512 distinct positive sums for each exponent
   are computed in the browser. The projections omit one coordinate each.
   Integer comparisons use exact arithmetic; plotted coordinates are rounded.

@@ -2,17 +2,21 @@
 const archive="https://github.com/nmicic/four-square-balance/tree/v1.0.0/problems/four-like-powers-balance-record-jumps";
 const published="https://nmicic.github.io/four-square-balance/viz/";
 const publishedFiles=archive.replace("/tree/","/blob/");
-const quarticStudy="https://github.com/nmicic/quartic-414-search/tree/v1.0.0/p0088";
-const tables=quarticStudy.replace("/tree/","/blob/");
+const quarticStudy="https://github.com/nmicic/quartic-414-search/tree/main/p0088";
+const powerSplits="https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html";
+// The bundled data was generated from this release, not the current branch.
+const tables="https://github.com/nmicic/quartic-414-search/blob/v1.0.0/p0088";
 const sources={
   braun:"https://arxiv.org/pdf/2603.05549v4#page=7",
-  research:"https://github.com/nmicic/quartic-414-search/tree/main/p0088", problem:"https://lefttosolve.com/p/do-balance-gap-records-for-four-p-th-powers-always-increase-p-0088",
+  research:quarticStudy, problem:"https://lefttosolve.com/p/do-balance-gap-records-for-four-p-th-powers-always-increase-p-0088",
+  powerSplits, symbolic:powerSplits+"#families",
+  nesting:"https://github.com/nmicic/quartic-414-search/tree/main/research/catalog-nesting",
   study:quarticStudy, release:"https://doi.org/10.5281/zenodo.25642429",
   arrivals:archive.replace("/v1.0.0/","/main/")+"/viz#first-arrivals",
   arrivalData:publishedFiles.replace("/v1.0.0/","/main/")+"/viz/arrival-data.js",
   offsets:tables+"/offsets-20m.csv", pairs:tables+"/two-roots-20m.csv",
   blocks:tables+"/blocked-20m.csv", delays:tables+"/delays-500000.csv",
-  replay:quarticStudy+"#reproduce", consecutive:tables+"/CONSECUTIVE.md",
+  replay:quarticStudy+"#reproduce", consecutive:"https://github.com/nmicic/quartic-414-search/blob/main/p0088/CONSECUTIVE.md",
   latest:archive.replace("/v1.0.0/","/main/"), finite:archive+"#finite-evidence",
   quartic:publishedFiles+"/checks/quartic.cpp", higher:publishedFiles+"/checks/higher.cpp",
   verifyFirst:publishedFiles+"/checks/height_98945.cpp",
@@ -32,7 +36,10 @@ const sources={
   lps:"https://doi.org/10.1090/S0025-5718-1967-0222008-0",
   zenodo:"https://doi.org/10.5281/zenodo.25310434"
 };
-const local=(path,label)=>`<a href="checks/${path}" target="_blank" rel="noopener">${label}</a>`;
+const local=(path,label)=>{
+  const href=path==="README.md" && location.protocol!=="file:" ? "checks/" : "checks/"+path;
+  return `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+};
 const ref=(id,label)=>`<a href="${sources[id]}" target="_blank" rel="noopener">${label}</a>`;
 const eq=(...lines)=>`<div class="math">${lines.map(x=>`<div>${x}</div>`).join("")}</div>`;
 const section=(heading,body)=>`<section><h3>${heading}</h3>${body}</section>`;
@@ -320,7 +327,8 @@ function proof(k) {
 function sourceList() {
   const part=(title,links)=>section(title,`<div class="sources">${links.map(([key,label])=>ref(key,label+" ↗")).join("")}</div>`);
   return `<p>The calculations in this viewer work offline. These links open public sources, including the programs used for the published checks.</p>`+
-    part("Fourth powers",[["problem","Left to Solve P-0088"],["research","Latest research"],["study","20M results"],["release","Archived catalog"],["delays","Exact delays"],["blocks","All blocked bands"],["offsets","General offsets"],["pairs","Two-root offsets"],["replay","Replay instructions"],["consecutive","Consecutive obstructions"]])+
+    part("Fourth powers",[["problem","Left to Solve P-0088"],["research","Current 20M results"],["release","Original catalog archive"],["delays","Exact delays"],["blocks","All blocked bands"],["offsets","General offsets"],["pairs","Two-root offsets"],["replay","Replay instructions"],["consecutive","Consecutive obstructions"]])+
+    part("Nested decompositions",[["powerSplits","Power splits viewer"],["symbolic","Symbolic families"],["nesting","Nesting study"]])+
     part("Research note and records",[["note","Research note v1.0.0"],["zenodo","Zenodo archive"],["finite","Published table"],["latest","Current research note"],["squares","Square decompositions"],["squareTable","Square input table"],["minimum","OEIS A122921"],["oeis","OEIS A396760"]])+
     part("Verification programs",[["cubes","Cubic verifier and proof"],["checks","Methods and checksums"],["quartic","Fourth-power scan"],["higher","General power scan"],["first","Proof for height 98,945"],["verifyFirst","Code for height 98,945"]])+
     section("Higher powers",`<p>${ref("braun","Braun’s fifth-power search")} · ${local("README.md","Reproduce the higher-power checks")} · ${local("lattice-replay.jsonl","Lattice results")}</p>`)+
