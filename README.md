@@ -141,7 +141,7 @@ higher-power member. Only the p = 2 sequence is in the OEIS.
 
 ## Citation
 
-Mićić, Nenad (2026). *Four-square balance records and an open question on record jumps for four like powers (four-square-balance)*. [Version 1.1.0](https://github.com/nmicic/four-square-balance/releases/tag/v1.1.0) · [All versions](https://doi.org/10.5281/zenodo.25310433)
+Mićić, Nenad (2026). *Four-square balance records and an open question on record jumps for four like powers (four-square-balance)*. [Version 1.1.0](https://github.com/nmicic/four-square-balance/releases/tag/v1.1.0) · [DOI: 10.5281/zenodo.25677222](https://doi.org/10.5281/zenodo.25677222) · [All versions](https://doi.org/10.5281/zenodo.25310433)
 
 For *Record heights for sums of four like powers*, distinguish the [original December 17 note (v1.0.0)](https://doi.org/10.5281/zenodo.25310434) from the [current problem note](problems/four-like-powers-balance-record-jumps/README.md). [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 

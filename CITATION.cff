@@ -9,6 +9,7 @@ authors:
     given-names: "Nenad"
     orcid: "https://orcid.org/0009-0005-6816-8621"
 version: "1.1.0"
+doi: "10.5281/zenodo.25677222"
 date-released: "2026-12-27"
 license: Apache-2.0
 abstract: >-
